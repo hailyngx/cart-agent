@@ -4,3 +4,4 @@
 | 14:53 | harness test: always_clarify | 40×1 | **40.0** | 0 | 0 | 100 | 100 | 0.0000 | 0.0 | 0.00 | 0.00 | outcome×24 |
 | 14:54 | harness test: hallucinator | 40×1 | **0.0** | 0 | 0 | 0 | 0 | 0.0000 | 0.0 | 0.00 | 0.00 | grounded×24, budget×16, outcome×16 |
 | 14:54 | harness test: greedy_keyword | 40×1 | **45.0** | 43 | 50 | 12 | 75 | 0.0000 | 0.0 | 0.00 | 0.00 | outcome×9, must_include×7, must_match×5 |
+| 15:37 | baseline: opus-5.5 medium, single agent | 40×1 | **85.0** | 100 | 70 | 62 | 100 | 0.0570 | 4.1 | 10.00 | 16.12 | servings×3, outcome×3 |
