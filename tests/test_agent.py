@@ -113,3 +113,22 @@ def test_refusal_and_max_tokens():
 def test_pause_turn_continues():
     c = FakeClient([resp(text("working"), stop="pause_turn"), resp(tu("submit_cart", summary="s"))])
     assert agent.run(REQ, ToolSession(), client=c)["type"] == "cart"
+
+
+def test_exception_mid_run_keeps_spend_visible():
+    class Boom(FakeClient):
+        def create(self, **kw):
+            if len(self.kwargs) == 1:
+                raise RuntimeError("simulated 5xx after retries")
+            return super().create(**kw)
+    c = Boom([resp(tu("view_cart"))])
+    out = agent.run(REQ, ToolSession(), client=c)
+    assert out["type"] == "error" and "RuntimeError" in out["note"]
+    assert out["usage"]["llm_calls"] == 1 and out["usage"]["cost_usd"] > 0
+
+
+def test_time_budget_stops_new_calls(monkeypatch):
+    monkeypatch.setattr(agent, "TIME_BUDGET_S", -1.0)  # already exhausted
+    c = FakeClient([resp(tu("view_cart"))])
+    out = agent.run(REQ, ToolSession(), client=c)
+    assert out == {**out, "type": "error", "note": "time_budget"} and not c.kwargs

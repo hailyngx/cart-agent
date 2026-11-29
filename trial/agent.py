@@ -3,12 +3,16 @@ from __future__ import annotations
 
 import json
 import os
+import time
 
 from trial.llm import LLM
 
 MODEL = os.environ.get("CART_MODEL", "claude-opus-5-5")
 EFFORT = os.environ.get("CART_EFFORT", "medium")
 MAX_TURNS = int(os.environ.get("CART_MAX_TURNS", "12"))
+# Soft wall-clock budget, below the runner's 120s hard timeout: stop starting new LLM calls once spent,
+# so a slow case ends cleanly (and stops spending) instead of being abandoned mid-run by the harness.
+TIME_BUDGET_S = float(os.environ.get("CART_TIME_BUDGET_S", "90"))
 MAX_TOKENS = 16000
 
 DIETS = ["vegan", "vegetarian", "gluten_free", "dairy_free", "nut_free"]
@@ -144,6 +148,15 @@ def _text_of(content) -> str:
 
 def run(request: dict, tools, client=None) -> dict:
     llm = LLM(client)
+    try:
+        return _loop(request, tools, llm)
+    except Exception as e:  # keep the spend visible even when a call fails (auth, 4xx, exhausted retries)
+        return {"type": "error", "note": f"{type(e).__name__}: {e}"[:300],
+                "usage": {**llm.usage(), "turns": len(llm.calls)}}
+
+
+def _loop(request: dict, tools, llm: LLM) -> dict:
+    t0 = time.time()
     messages = [{"role": "user", "content": _first_message(request)}]
     turns = 0
 
@@ -155,6 +168,8 @@ def run(request: dict, tools, client=None) -> dict:
         return result
 
     while turns < MAX_TURNS:
+        if time.time() - t0 > TIME_BUDGET_S:
+            return done({"type": "error", "note": "time_budget"})
         turns += 1
         resp = llm.create(model=MODEL, max_tokens=MAX_TOKENS, system=SYSTEM_PROMPT, tools=TOOLS,
                           messages=messages, output_config={"effort": EFFORT},

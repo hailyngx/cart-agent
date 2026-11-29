@@ -65,6 +65,8 @@ def run_one(agent, case: dict, trial: int, timeout: float) -> dict:
     finally:
         ex.shutdown(wait=False)
     latency = time.time() - t0
+    if error is None and result.get("type") in ("error", "timeout"):
+        error = result.get("note") or result["type"]  # agent-reported failure (refusal, turn_limit, auth, ...)
     v = validate(case, result, tools)
     usage = result.get("usage", {}) or {}
     return {
