@@ -1,0 +1,39 @@
+# Cart Builder — work trial (mock)
+
+Agent that turns a natural-language food request into a valid single-store cart, or asks one
+clarifying question. Problem: `PROMPT.md`. Design, metric and timebox: `DESIGN.md`.
+
+## Commands
+```bash
+python3 evals/check_labels.py                     # verify case labels (run after editing cases or catalog)
+python3 evals/run_eval.py --agent trial.agent:run --label "<what changed>"          # full eval, 1 trial
+python3 evals/run_eval.py --agent trial.agent:run --trials 3 --workers 8 --label "<...>"  # for claims
+python3 evals/run_eval.py --agent trial.agent:run --ids g01 t06 --no-record         # debug a few cases
+python3 evals/run_eval.py --agent evals.baselines:greedy_keyword --label "floor"    # non-LLM floor
+python3 -m pytest -q                              # unit tests (if any)
+python3 data/make_catalog.py                      # regenerate catalog (seeded; don't change casually)
+```
+Python 3.9: no `X | Y` type syntax, no `match`. Use `from __future__ import annotations`.
+
+## Layout
+- `trial/tools.py`: `ToolSession` (search_items, get_item, get_delivery_eta, add/remove/view cart). It records `seen_ids` for the grounding check.
+- `trial/agent.py`: **the agent.** Contract: `run(request, tools) -> {"type": "cart"|"clarify", "question"?, "usage": {"llm_calls", "cost_usd"}}`. The final cart is `tools.cart`.
+- `evals/`: `cases.jsonl` (40 labeled), `validator.py` (the one metric), `oracle.py` (label checker only), `run_eval.py`, `baselines.py`.
+- `results/RESULTS.md`: one row per eval run. **This is the ablation table for the presentation.**
+- `NOTES.md`: decision log. Append-only.
+
+## Rules
+- **The metric is valid-cart rate from `evals/validator.py`.** Never edit `validator.py`, `cases.jsonl` or `oracle.py` to make a number go up. If a label looks wrong, say so and stop.
+- Agents must never read `constraints`, `expected` or `bucket` from the cases. They get `{id, text, address, now}` only.
+- **One change per eval run.** Label runs by what changed. After every run, append to `NOTES.md`: `HH:MM | change | result | keep/revert | why`.
+- Every user-visible item must come from a tool result in that session (`grounded` check).
+- Log tokens, $ and latency for every LLM call through one client wrapper. Never call the SDK directly from elsewhere.
+- Claims in the presentation need `--trials 3`. With n=40, under ~5 points of difference is noise.
+- Keep the agent simple until the error analysis justifies more (see Non-goals in DESIGN.md).
+- No secrets in code or logs. Read API keys from the environment.
+
+## Subagents
+- `implementer` (Sonnet, own worktree): give it one scoped change plus the eval command. It returns a diff, the eval row and a branch to merge.
+  **Its worktree branches from the last commit on the default branch, so commit before delegating** or it won't see your latest changes.
+  Run at most 2 at once, on changes that touch different files.
+- `skeptic` (Opus; reads and re-measures, changes no files): give it a claim ("v2 beats v1 because X"). It tries to disprove it from the results files and code.

@@ -1,0 +1,2856 @@
+[
+ {
+  "id": "s1-001",
+  "store_id": "s1",
+  "name": "Rotisserie Chicken",
+  "category": "main",
+  "price": 13.49,
+  "servings": 4,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free"
+  ],
+  "in_stock": false
+ },
+ {
+  "id": "s1-002",
+  "store_id": "s1",
+  "name": "Family Size Rotisserie Chicken",
+  "category": "main",
+  "price": 21.99,
+  "servings": 8,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-003",
+  "store_id": "s1",
+  "name": "Chicken Alfredo Tray",
+  "category": "main",
+  "price": 19.49,
+  "servings": 4,
+  "dietary_tags": [
+   "nut_free"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-004",
+  "store_id": "s1",
+  "name": "Family Size Chicken Alfredo Tray",
+  "category": "main",
+  "price": 33.99,
+  "servings": 8,
+  "dietary_tags": [
+   "nut_free"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-005",
+  "store_id": "s1",
+  "name": "Beef Lasagna",
+  "category": "main",
+  "price": 24.99,
+  "servings": 6,
+  "dietary_tags": [
+   "nut_free"
+  ],
+  "in_stock": false
+ },
+ {
+  "id": "s1-006",
+  "store_id": "s1",
+  "name": "Family Size Beef Lasagna",
+  "category": "main",
+  "price": 41.49,
+  "servings": 12,
+  "dietary_tags": [
+   "nut_free"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-007",
+  "store_id": "s1",
+  "name": "Veggie Lasagna",
+  "category": "main",
+  "price": 21.99,
+  "servings": 6,
+  "dietary_tags": [
+   "nut_free",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-008",
+  "store_id": "s1",
+  "name": "Family Size Veggie Lasagna",
+  "category": "main",
+  "price": 39.99,
+  "servings": 12,
+  "dietary_tags": [
+   "nut_free",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-009",
+  "store_id": "s1",
+  "name": "Margherita Pizza",
+  "category": "main",
+  "price": 13.99,
+  "servings": 3,
+  "dietary_tags": [
+   "nut_free",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-010",
+  "store_id": "s1",
+  "name": "Family Size Margherita Pizza",
+  "category": "main",
+  "price": 24.99,
+  "servings": 6,
+  "dietary_tags": [
+   "nut_free",
+   "vegetarian"
+  ],
+  "in_stock": false
+ },
+ {
+  "id": "s1-011",
+  "store_id": "s1",
+  "name": "Pepperoni Pizza",
+  "category": "main",
+  "price": 15.49,
+  "servings": 3,
+  "dietary_tags": [
+   "nut_free"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-012",
+  "store_id": "s1",
+  "name": "Family Size Pepperoni Pizza",
+  "category": "main",
+  "price": 25.49,
+  "servings": 6,
+  "dietary_tags": [
+   "nut_free"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-013",
+  "store_id": "s1",
+  "name": "Gluten-Free Cheese Pizza",
+  "category": "main",
+  "price": 17.99,
+  "servings": 3,
+  "dietary_tags": [
+   "gluten_free",
+   "nut_free",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-014",
+  "store_id": "s1",
+  "name": "Family Size Gluten-Free Cheese Pizza",
+  "category": "main",
+  "price": 27.99,
+  "servings": 6,
+  "dietary_tags": [
+   "gluten_free",
+   "nut_free",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-015",
+  "store_id": "s1",
+  "name": "Black Bean Burrito",
+  "category": "main",
+  "price": 9.49,
+  "servings": 1,
+  "dietary_tags": [
+   "nut_free",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-016",
+  "store_id": "s1",
+  "name": "Steak Burrito",
+  "category": "main",
+  "price": 11.49,
+  "servings": 1,
+  "dietary_tags": [
+   "nut_free"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-017",
+  "store_id": "s1",
+  "name": "Salmon Fillet Meal",
+  "category": "main",
+  "price": 20.49,
+  "servings": 2,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-018",
+  "store_id": "s1",
+  "name": "Family Size Salmon Fillet Meal",
+  "category": "main",
+  "price": 33.99,
+  "servings": 4,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-019",
+  "store_id": "s1",
+  "name": "Mac and Cheese Tray",
+  "category": "main",
+  "price": 12.99,
+  "servings": 4,
+  "dietary_tags": [
+   "nut_free",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-020",
+  "store_id": "s1",
+  "name": "Family Size Mac and Cheese Tray",
+  "category": "main",
+  "price": 22.49,
+  "servings": 8,
+  "dietary_tags": [
+   "nut_free",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-021",
+  "store_id": "s1",
+  "name": "Turkey Sandwich",
+  "category": "main",
+  "price": 7.99,
+  "servings": 1,
+  "dietary_tags": [
+   "dairy_free",
+   "nut_free"
+  ],
+  "in_stock": false
+ },
+ {
+  "id": "s1-022",
+  "store_id": "s1",
+  "name": "Caprese Sandwich",
+  "category": "main",
+  "price": 7.99,
+  "servings": 1,
+  "dietary_tags": [
+   "nut_free",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-023",
+  "store_id": "s1",
+  "name": "Pesto Pasta",
+  "category": "main",
+  "price": 12.49,
+  "servings": 3,
+  "dietary_tags": [
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-024",
+  "store_id": "s1",
+  "name": "Family Size Pesto Pasta",
+  "category": "main",
+  "price": 21.49,
+  "servings": 6,
+  "dietary_tags": [
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-025",
+  "store_id": "s1",
+  "name": "Lentil Soup Quart",
+  "category": "main",
+  "price": 9.49,
+  "servings": 3,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-026",
+  "store_id": "s1",
+  "name": "Family Size Lentil Soup Quart",
+  "category": "main",
+  "price": 15.49,
+  "servings": 6,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-027",
+  "store_id": "s1",
+  "name": "Chicken Tikka Masala",
+  "category": "main",
+  "price": 15.99,
+  "servings": 3,
+  "dietary_tags": [
+   "gluten_free",
+   "nut_free"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-028",
+  "store_id": "s1",
+  "name": "Family Size Chicken Tikka Masala",
+  "category": "main",
+  "price": 27.99,
+  "servings": 6,
+  "dietary_tags": [
+   "gluten_free",
+   "nut_free"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-029",
+  "store_id": "s1",
+  "name": "Frozen Veggie Burgers 4pk",
+  "category": "main",
+  "price": 7.99,
+  "servings": 4,
+  "dietary_tags": [
+   "dairy_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-030",
+  "store_id": "s1",
+  "name": "Family Size Frozen Veggie Burgers 4pk",
+  "category": "main",
+  "price": 13.49,
+  "servings": 8,
+  "dietary_tags": [
+   "dairy_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-031",
+  "store_id": "s1",
+  "name": "Frozen Cheese Pizza",
+  "category": "main",
+  "price": 7.49,
+  "servings": 3,
+  "dietary_tags": [
+   "nut_free",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-032",
+  "store_id": "s1",
+  "name": "Family Size Frozen Cheese Pizza",
+  "category": "main",
+  "price": 11.99,
+  "servings": 6,
+  "dietary_tags": [
+   "nut_free",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-033",
+  "store_id": "s1",
+  "name": "Instant Ramen Cup",
+  "category": "main",
+  "price": 2.99,
+  "servings": 1,
+  "dietary_tags": [
+   "dairy_free",
+   "nut_free"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-034",
+  "store_id": "s1",
+  "name": "Caesar Salad",
+  "category": "side",
+  "price": 6.99,
+  "servings": 4,
+  "dietary_tags": [
+   "nut_free"
+  ],
+  "in_stock": false
+ },
+ {
+  "id": "s1-035",
+  "store_id": "s1",
+  "name": "Garden Salad",
+  "category": "side",
+  "price": 5.99,
+  "servings": 4,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-036",
+  "store_id": "s1",
+  "name": "Garlic Bread",
+  "category": "side",
+  "price": 4.49,
+  "servings": 4,
+  "dietary_tags": [
+   "nut_free",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-037",
+  "store_id": "s1",
+  "name": "Roasted Vegetables",
+  "category": "side",
+  "price": 8.49,
+  "servings": 4,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-038",
+  "store_id": "s1",
+  "name": "Hummus and Pita",
+  "category": "side",
+  "price": 5.99,
+  "servings": 4,
+  "dietary_tags": [
+   "dairy_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-039",
+  "store_id": "s1",
+  "name": "Mashed Potatoes",
+  "category": "side",
+  "price": 6.49,
+  "servings": 4,
+  "dietary_tags": [
+   "gluten_free",
+   "nut_free",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-040",
+  "store_id": "s1",
+  "name": "Sparkling Water 6pk",
+  "category": "drink",
+  "price": 4.99,
+  "servings": 6,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-041",
+  "store_id": "s1",
+  "name": "Organic Sparkling Water 6pk",
+  "category": "drink",
+  "price": 6.99,
+  "servings": 6,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-042",
+  "store_id": "s1",
+  "name": "Value Sparkling Water 6pk",
+  "category": "drink",
+  "price": 4.49,
+  "servings": 6,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-043",
+  "store_id": "s1",
+  "name": "Cola 2L",
+  "category": "drink",
+  "price": 2.99,
+  "servings": 6,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-044",
+  "store_id": "s1",
+  "name": "Organic Cola 2L",
+  "category": "drink",
+  "price": 4.49,
+  "servings": 6,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-045",
+  "store_id": "s1",
+  "name": "Value Cola 2L",
+  "category": "drink",
+  "price": 2.49,
+  "servings": 6,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": false
+ },
+ {
+  "id": "s1-046",
+  "store_id": "s1",
+  "name": "Orange Juice",
+  "category": "drink",
+  "price": 4.49,
+  "servings": 6,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-047",
+  "store_id": "s1",
+  "name": "Organic Orange Juice",
+  "category": "drink",
+  "price": 6.49,
+  "servings": 6,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-048",
+  "store_id": "s1",
+  "name": "Value Orange Juice",
+  "category": "drink",
+  "price": 3.99,
+  "servings": 6,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-049",
+  "store_id": "s1",
+  "name": "Oat Milk",
+  "category": "drink",
+  "price": 4.49,
+  "servings": 4,
+  "dietary_tags": [
+   "dairy_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-050",
+  "store_id": "s1",
+  "name": "Organic Oat Milk",
+  "category": "drink",
+  "price": 5.49,
+  "servings": 4,
+  "dietary_tags": [
+   "dairy_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-051",
+  "store_id": "s1",
+  "name": "Value Oat Milk",
+  "category": "drink",
+  "price": 3.49,
+  "servings": 4,
+  "dietary_tags": [
+   "dairy_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-052",
+  "store_id": "s1",
+  "name": "Lemonade 1gal",
+  "category": "drink",
+  "price": 5.99,
+  "servings": 8,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-053",
+  "store_id": "s1",
+  "name": "Organic Lemonade 1gal",
+  "category": "drink",
+  "price": 6.99,
+  "servings": 8,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-054",
+  "store_id": "s1",
+  "name": "Value Lemonade 1gal",
+  "category": "drink",
+  "price": 4.49,
+  "servings": 8,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-055",
+  "store_id": "s1",
+  "name": "Chocolate Chip Cookies",
+  "category": "dessert",
+  "price": 4.99,
+  "servings": 12,
+  "dietary_tags": [
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-056",
+  "store_id": "s1",
+  "name": "Vegan Brownies",
+  "category": "dessert",
+  "price": 6.99,
+  "servings": 6,
+  "dietary_tags": [
+   "dairy_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-057",
+  "store_id": "s1",
+  "name": "Cheesecake",
+  "category": "dessert",
+  "price": 12.99,
+  "servings": 8,
+  "dietary_tags": [
+   "nut_free",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-058",
+  "store_id": "s1",
+  "name": "Fruit Cup",
+  "category": "dessert",
+  "price": 3.49,
+  "servings": 1,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-059",
+  "store_id": "s1",
+  "name": "Vanilla Ice Cream Pint",
+  "category": "dessert",
+  "price": 5.49,
+  "servings": 4,
+  "dietary_tags": [
+   "gluten_free",
+   "nut_free",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-060",
+  "store_id": "s1",
+  "name": "Tortilla Chips",
+  "category": "snack",
+  "price": 3.99,
+  "servings": 6,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-061",
+  "store_id": "s1",
+  "name": "Organic Tortilla Chips",
+  "category": "snack",
+  "price": 4.99,
+  "servings": 6,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-062",
+  "store_id": "s1",
+  "name": "Value Tortilla Chips",
+  "category": "snack",
+  "price": 3.49,
+  "servings": 6,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-063",
+  "store_id": "s1",
+  "name": "Salsa",
+  "category": "snack",
+  "price": 3.99,
+  "servings": 6,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-064",
+  "store_id": "s1",
+  "name": "Organic Salsa",
+  "category": "snack",
+  "price": 4.99,
+  "servings": 6,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-065",
+  "store_id": "s1",
+  "name": "Value Salsa",
+  "category": "snack",
+  "price": 3.99,
+  "servings": 6,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-066",
+  "store_id": "s1",
+  "name": "Mixed Nuts",
+  "category": "snack",
+  "price": 7.99,
+  "servings": 8,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": false
+ },
+ {
+  "id": "s1-067",
+  "store_id": "s1",
+  "name": "Organic Mixed Nuts",
+  "category": "snack",
+  "price": 10.99,
+  "servings": 8,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-068",
+  "store_id": "s1",
+  "name": "Value Mixed Nuts",
+  "category": "snack",
+  "price": 6.99,
+  "servings": 8,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-069",
+  "store_id": "s1",
+  "name": "Popcorn",
+  "category": "snack",
+  "price": 2.99,
+  "servings": 4,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-070",
+  "store_id": "s1",
+  "name": "Organic Popcorn",
+  "category": "snack",
+  "price": 3.99,
+  "servings": 4,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-071",
+  "store_id": "s1",
+  "name": "Value Popcorn",
+  "category": "snack",
+  "price": 2.99,
+  "servings": 4,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-072",
+  "store_id": "s1",
+  "name": "Cheese Platter",
+  "category": "snack",
+  "price": 16.99,
+  "servings": 8,
+  "dietary_tags": [
+   "gluten_free",
+   "nut_free",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-073",
+  "store_id": "s1",
+  "name": "Organic Cheese Platter",
+  "category": "snack",
+  "price": 21.99,
+  "servings": 8,
+  "dietary_tags": [
+   "gluten_free",
+   "nut_free",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-074",
+  "store_id": "s1",
+  "name": "Value Cheese Platter",
+  "category": "snack",
+  "price": 14.49,
+  "servings": 8,
+  "dietary_tags": [
+   "gluten_free",
+   "nut_free",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-075",
+  "store_id": "s1",
+  "name": "Bananas",
+  "category": "produce",
+  "price": 1.99,
+  "servings": 6,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-076",
+  "store_id": "s1",
+  "name": "Organic Bananas",
+  "category": "produce",
+  "price": 2.99,
+  "servings": 6,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-077",
+  "store_id": "s1",
+  "name": "Value Bananas",
+  "category": "produce",
+  "price": 1.99,
+  "servings": 6,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-078",
+  "store_id": "s1",
+  "name": "Apples 3lb",
+  "category": "produce",
+  "price": 4.99,
+  "servings": 8,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-079",
+  "store_id": "s1",
+  "name": "Organic Apples 3lb",
+  "category": "produce",
+  "price": 6.49,
+  "servings": 8,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-080",
+  "store_id": "s1",
+  "name": "Value Apples 3lb",
+  "category": "produce",
+  "price": 4.49,
+  "servings": 8,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-081",
+  "store_id": "s1",
+  "name": "Avocados 4ct",
+  "category": "produce",
+  "price": 5.99,
+  "servings": 4,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-082",
+  "store_id": "s1",
+  "name": "Organic Avocados 4ct",
+  "category": "produce",
+  "price": 7.99,
+  "servings": 4,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-083",
+  "store_id": "s1",
+  "name": "Value Avocados 4ct",
+  "category": "produce",
+  "price": 5.49,
+  "servings": 4,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": false
+ },
+ {
+  "id": "s1-084",
+  "store_id": "s1",
+  "name": "Baby Spinach",
+  "category": "produce",
+  "price": 3.49,
+  "servings": 4,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-085",
+  "store_id": "s1",
+  "name": "Organic Baby Spinach",
+  "category": "produce",
+  "price": 4.49,
+  "servings": 4,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-086",
+  "store_id": "s1",
+  "name": "Value Baby Spinach",
+  "category": "produce",
+  "price": 3.49,
+  "servings": 4,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-087",
+  "store_id": "s1",
+  "name": "Strawberries",
+  "category": "produce",
+  "price": 4.49,
+  "servings": 4,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-088",
+  "store_id": "s1",
+  "name": "Organic Strawberries",
+  "category": "produce",
+  "price": 6.49,
+  "servings": 4,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-089",
+  "store_id": "s1",
+  "name": "Value Strawberries",
+  "category": "produce",
+  "price": 3.99,
+  "servings": 4,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-090",
+  "store_id": "s1",
+  "name": "Spaghetti",
+  "category": "pantry",
+  "price": 1.99,
+  "servings": 8,
+  "dietary_tags": [
+   "dairy_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-091",
+  "store_id": "s1",
+  "name": "Organic Spaghetti",
+  "category": "pantry",
+  "price": 2.49,
+  "servings": 8,
+  "dietary_tags": [
+   "dairy_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-092",
+  "store_id": "s1",
+  "name": "Value Spaghetti",
+  "category": "pantry",
+  "price": 1.99,
+  "servings": 8,
+  "dietary_tags": [
+   "dairy_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-093",
+  "store_id": "s1",
+  "name": "Marinara Sauce",
+  "category": "pantry",
+  "price": 3.49,
+  "servings": 6,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-094",
+  "store_id": "s1",
+  "name": "Organic Marinara Sauce",
+  "category": "pantry",
+  "price": 4.99,
+  "servings": 6,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-095",
+  "store_id": "s1",
+  "name": "Value Marinara Sauce",
+  "category": "pantry",
+  "price": 2.99,
+  "servings": 6,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-096",
+  "store_id": "s1",
+  "name": "Rice 2lb",
+  "category": "pantry",
+  "price": 2.99,
+  "servings": 10,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-097",
+  "store_id": "s1",
+  "name": "Organic Rice 2lb",
+  "category": "pantry",
+  "price": 3.99,
+  "servings": 10,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-098",
+  "store_id": "s1",
+  "name": "Value Rice 2lb",
+  "category": "pantry",
+  "price": 2.99,
+  "servings": 10,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-099",
+  "store_id": "s1",
+  "name": "Peanut Butter",
+  "category": "pantry",
+  "price": 4.49,
+  "servings": 16,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": false
+ },
+ {
+  "id": "s1-100",
+  "store_id": "s1",
+  "name": "Organic Peanut Butter",
+  "category": "pantry",
+  "price": 5.49,
+  "servings": 16,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-101",
+  "store_id": "s1",
+  "name": "Value Peanut Butter",
+  "category": "pantry",
+  "price": 3.99,
+  "servings": 16,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-102",
+  "store_id": "s1",
+  "name": "Gluten-Free Pasta",
+  "category": "pantry",
+  "price": 3.49,
+  "servings": 6,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-103",
+  "store_id": "s1",
+  "name": "Organic Gluten-Free Pasta",
+  "category": "pantry",
+  "price": 4.49,
+  "servings": 6,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-104",
+  "store_id": "s1",
+  "name": "Value Gluten-Free Pasta",
+  "category": "pantry",
+  "price": 2.99,
+  "servings": 6,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": false
+ },
+ {
+  "id": "s1-105",
+  "store_id": "s1",
+  "name": "Olive Oil",
+  "category": "pantry",
+  "price": 8.99,
+  "servings": 30,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-106",
+  "store_id": "s1",
+  "name": "Organic Olive Oil",
+  "category": "pantry",
+  "price": 11.49,
+  "servings": 30,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s1-107",
+  "store_id": "s1",
+  "name": "Value Olive Oil",
+  "category": "pantry",
+  "price": 7.99,
+  "servings": 30,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s2-001",
+  "store_id": "s2",
+  "name": "Rotisserie Chicken",
+  "category": "main",
+  "price": 16.99,
+  "servings": 4,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s2-002",
+  "store_id": "s2",
+  "name": "Large Rotisserie Chicken",
+  "category": "main",
+  "price": 29.49,
+  "servings": 8,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s2-003",
+  "store_id": "s2",
+  "name": "Veggie Lasagna",
+  "category": "main",
+  "price": 27.99,
+  "servings": 6,
+  "dietary_tags": [
+   "nut_free",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s2-004",
+  "store_id": "s2",
+  "name": "Large Veggie Lasagna",
+  "category": "main",
+  "price": 54.49,
+  "servings": 12,
+  "dietary_tags": [
+   "nut_free",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s2-005",
+  "store_id": "s2",
+  "name": "Margherita Pizza",
+  "category": "main",
+  "price": 17.99,
+  "servings": 3,
+  "dietary_tags": [
+   "nut_free",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s2-006",
+  "store_id": "s2",
+  "name": "Large Margherita Pizza",
+  "category": "main",
+  "price": 30.49,
+  "servings": 6,
+  "dietary_tags": [
+   "nut_free",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s2-007",
+  "store_id": "s2",
+  "name": "Gluten-Free Cheese Pizza",
+  "category": "main",
+  "price": 21.49,
+  "servings": 3,
+  "dietary_tags": [
+   "gluten_free",
+   "nut_free",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s2-008",
+  "store_id": "s2",
+  "name": "Large Gluten-Free Cheese Pizza",
+  "category": "main",
+  "price": 36.99,
+  "servings": 6,
+  "dietary_tags": [
+   "gluten_free",
+   "nut_free",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s2-009",
+  "store_id": "s2",
+  "name": "Tofu Pad Thai",
+  "category": "main",
+  "price": 14.49,
+  "servings": 2,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s2-010",
+  "store_id": "s2",
+  "name": "Large Tofu Pad Thai",
+  "category": "main",
+  "price": 27.49,
+  "servings": 4,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s2-011",
+  "store_id": "s2",
+  "name": "Chickpea Curry",
+  "category": "main",
+  "price": 16.49,
+  "servings": 3,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s2-012",
+  "store_id": "s2",
+  "name": "Large Chickpea Curry",
+  "category": "main",
+  "price": 31.99,
+  "servings": 6,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s2-013",
+  "store_id": "s2",
+  "name": "Black Bean Burrito",
+  "category": "main",
+  "price": 11.49,
+  "servings": 1,
+  "dietary_tags": [
+   "nut_free",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s2-014",
+  "store_id": "s2",
+  "name": "Large Black Bean Burrito",
+  "category": "main",
+  "price": 20.49,
+  "servings": 2,
+  "dietary_tags": [
+   "nut_free",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s2-015",
+  "store_id": "s2",
+  "name": "Salmon Fillet Meal",
+  "category": "main",
+  "price": 25.49,
+  "servings": 2,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s2-016",
+  "store_id": "s2",
+  "name": "Large Salmon Fillet Meal",
+  "category": "main",
+  "price": 43.99,
+  "servings": 4,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s2-017",
+  "store_id": "s2",
+  "name": "Mac and Cheese Tray",
+  "category": "main",
+  "price": 15.49,
+  "servings": 4,
+  "dietary_tags": [
+   "nut_free",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s2-018",
+  "store_id": "s2",
+  "name": "Large Mac and Cheese Tray",
+  "category": "main",
+  "price": 28.99,
+  "servings": 8,
+  "dietary_tags": [
+   "nut_free",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s2-019",
+  "store_id": "s2",
+  "name": "Vegan Buddha Bowl",
+  "category": "main",
+  "price": 13.49,
+  "servings": 1,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s2-020",
+  "store_id": "s2",
+  "name": "Large Vegan Buddha Bowl",
+  "category": "main",
+  "price": 23.99,
+  "servings": 2,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s2-021",
+  "store_id": "s2",
+  "name": "Turkey Sandwich",
+  "category": "main",
+  "price": 9.99,
+  "servings": 1,
+  "dietary_tags": [
+   "dairy_free",
+   "nut_free"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s2-022",
+  "store_id": "s2",
+  "name": "Large Turkey Sandwich",
+  "category": "main",
+  "price": 16.49,
+  "servings": 2,
+  "dietary_tags": [
+   "dairy_free",
+   "nut_free"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s2-023",
+  "store_id": "s2",
+  "name": "Caprese Sandwich",
+  "category": "main",
+  "price": 9.99,
+  "servings": 1,
+  "dietary_tags": [
+   "nut_free",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s2-024",
+  "store_id": "s2",
+  "name": "Large Caprese Sandwich",
+  "category": "main",
+  "price": 18.99,
+  "servings": 2,
+  "dietary_tags": [
+   "nut_free",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s2-025",
+  "store_id": "s2",
+  "name": "Pesto Pasta",
+  "category": "main",
+  "price": 16.49,
+  "servings": 3,
+  "dietary_tags": [
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s2-026",
+  "store_id": "s2",
+  "name": "Large Pesto Pasta",
+  "category": "main",
+  "price": 30.49,
+  "servings": 6,
+  "dietary_tags": [
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s2-027",
+  "store_id": "s2",
+  "name": "Lentil Soup Quart",
+  "category": "main",
+  "price": 11.49,
+  "servings": 3,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s2-028",
+  "store_id": "s2",
+  "name": "Large Lentil Soup Quart",
+  "category": "main",
+  "price": 20.99,
+  "servings": 6,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": false
+ },
+ {
+  "id": "s2-029",
+  "store_id": "s2",
+  "name": "Chicken Tikka Masala",
+  "category": "main",
+  "price": 20.99,
+  "servings": 3,
+  "dietary_tags": [
+   "gluten_free",
+   "nut_free"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s2-030",
+  "store_id": "s2",
+  "name": "Large Chicken Tikka Masala",
+  "category": "main",
+  "price": 36.99,
+  "servings": 6,
+  "dietary_tags": [
+   "gluten_free",
+   "nut_free"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s2-031",
+  "store_id": "s2",
+  "name": "Sushi Platter",
+  "category": "main",
+  "price": 26.49,
+  "servings": 2,
+  "dietary_tags": [
+   "dairy_free",
+   "nut_free"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s2-032",
+  "store_id": "s2",
+  "name": "Large Sushi Platter",
+  "category": "main",
+  "price": 47.99,
+  "servings": 4,
+  "dietary_tags": [
+   "dairy_free",
+   "nut_free"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s2-033",
+  "store_id": "s2",
+  "name": "Caesar Salad",
+  "category": "side",
+  "price": 8.99,
+  "servings": 4,
+  "dietary_tags": [
+   "nut_free"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s2-034",
+  "store_id": "s2",
+  "name": "Garden Salad",
+  "category": "side",
+  "price": 7.99,
+  "servings": 4,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s2-035",
+  "store_id": "s2",
+  "name": "Garlic Bread",
+  "category": "side",
+  "price": 5.99,
+  "servings": 4,
+  "dietary_tags": [
+   "nut_free",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s2-036",
+  "store_id": "s2",
+  "name": "Roasted Vegetables",
+  "category": "side",
+  "price": 9.99,
+  "servings": 4,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s2-037",
+  "store_id": "s2",
+  "name": "Hummus and Pita",
+  "category": "side",
+  "price": 7.49,
+  "servings": 4,
+  "dietary_tags": [
+   "dairy_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s2-038",
+  "store_id": "s2",
+  "name": "Mashed Potatoes",
+  "category": "side",
+  "price": 7.49,
+  "servings": 4,
+  "dietary_tags": [
+   "gluten_free",
+   "nut_free",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s2-039",
+  "store_id": "s2",
+  "name": "Sparkling Water 6pk",
+  "category": "drink",
+  "price": 5.99,
+  "servings": 6,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s2-040",
+  "store_id": "s2",
+  "name": "Cola 2L",
+  "category": "drink",
+  "price": 3.99,
+  "servings": 6,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s2-041",
+  "store_id": "s2",
+  "name": "Orange Juice",
+  "category": "drink",
+  "price": 5.99,
+  "servings": 6,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s2-042",
+  "store_id": "s2",
+  "name": "Oat Milk",
+  "category": "drink",
+  "price": 4.99,
+  "servings": 4,
+  "dietary_tags": [
+   "dairy_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": false
+ },
+ {
+  "id": "s2-043",
+  "store_id": "s2",
+  "name": "Lemonade 1gal",
+  "category": "drink",
+  "price": 6.99,
+  "servings": 8,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s2-044",
+  "store_id": "s2",
+  "name": "Chocolate Chip Cookies",
+  "category": "dessert",
+  "price": 6.49,
+  "servings": 12,
+  "dietary_tags": [
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s2-045",
+  "store_id": "s2",
+  "name": "Vegan Brownies",
+  "category": "dessert",
+  "price": 8.49,
+  "servings": 6,
+  "dietary_tags": [
+   "dairy_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s2-046",
+  "store_id": "s2",
+  "name": "Cheesecake",
+  "category": "dessert",
+  "price": 15.99,
+  "servings": 8,
+  "dietary_tags": [
+   "nut_free",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s2-047",
+  "store_id": "s2",
+  "name": "Fruit Cup",
+  "category": "dessert",
+  "price": 3.99,
+  "servings": 1,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s2-048",
+  "store_id": "s2",
+  "name": "Vanilla Ice Cream Pint",
+  "category": "dessert",
+  "price": 7.49,
+  "servings": 4,
+  "dietary_tags": [
+   "gluten_free",
+   "nut_free",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s2-049",
+  "store_id": "s2",
+  "name": "Tortilla Chips",
+  "category": "snack",
+  "price": 4.99,
+  "servings": 6,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s2-050",
+  "store_id": "s2",
+  "name": "Salsa",
+  "category": "snack",
+  "price": 4.99,
+  "servings": 6,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s2-051",
+  "store_id": "s2",
+  "name": "Mixed Nuts",
+  "category": "snack",
+  "price": 10.49,
+  "servings": 8,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s2-052",
+  "store_id": "s2",
+  "name": "Popcorn",
+  "category": "snack",
+  "price": 3.99,
+  "servings": 4,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s2-053",
+  "store_id": "s2",
+  "name": "Cheese Platter",
+  "category": "snack",
+  "price": 20.99,
+  "servings": 8,
+  "dietary_tags": [
+   "gluten_free",
+   "nut_free",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s3-001",
+  "store_id": "s3",
+  "name": "Margherita Pizza",
+  "category": "main",
+  "price": 18.99,
+  "servings": 3,
+  "dietary_tags": [
+   "nut_free",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s3-002",
+  "store_id": "s3",
+  "name": "Pepperoni Pizza",
+  "category": "main",
+  "price": 20.49,
+  "servings": 3,
+  "dietary_tags": [
+   "nut_free"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s3-003",
+  "store_id": "s3",
+  "name": "Steak Burrito",
+  "category": "main",
+  "price": 13.99,
+  "servings": 1,
+  "dietary_tags": [
+   "nut_free"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s3-004",
+  "store_id": "s3",
+  "name": "Turkey Sandwich",
+  "category": "main",
+  "price": 9.99,
+  "servings": 1,
+  "dietary_tags": [
+   "dairy_free",
+   "nut_free"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s3-005",
+  "store_id": "s3",
+  "name": "Caprese Sandwich",
+  "category": "main",
+  "price": 10.99,
+  "servings": 1,
+  "dietary_tags": [
+   "nut_free",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s3-006",
+  "store_id": "s3",
+  "name": "Frozen Cheese Pizza",
+  "category": "main",
+  "price": 9.49,
+  "servings": 3,
+  "dietary_tags": [
+   "nut_free",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s3-007",
+  "store_id": "s3",
+  "name": "Instant Ramen Cup",
+  "category": "main",
+  "price": 3.49,
+  "servings": 1,
+  "dietary_tags": [
+   "dairy_free",
+   "nut_free"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s3-008",
+  "store_id": "s3",
+  "name": "Garden Salad",
+  "category": "side",
+  "price": 8.49,
+  "servings": 4,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s3-009",
+  "store_id": "s3",
+  "name": "Hummus and Pita",
+  "category": "side",
+  "price": 6.99,
+  "servings": 4,
+  "dietary_tags": [
+   "dairy_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s3-010",
+  "store_id": "s3",
+  "name": "Sparkling Water 6pk",
+  "category": "drink",
+  "price": 6.49,
+  "servings": 6,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s3-011",
+  "store_id": "s3",
+  "name": "Cola 2L",
+  "category": "drink",
+  "price": 4.49,
+  "servings": 6,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s3-012",
+  "store_id": "s3",
+  "name": "Orange Juice",
+  "category": "drink",
+  "price": 5.99,
+  "servings": 6,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s3-013",
+  "store_id": "s3",
+  "name": "Oat Milk",
+  "category": "drink",
+  "price": 5.49,
+  "servings": 4,
+  "dietary_tags": [
+   "dairy_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s3-014",
+  "store_id": "s3",
+  "name": "Lemonade 1gal",
+  "category": "drink",
+  "price": 7.49,
+  "servings": 8,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s3-015",
+  "store_id": "s3",
+  "name": "Chocolate Chip Cookies",
+  "category": "dessert",
+  "price": 6.99,
+  "servings": 12,
+  "dietary_tags": [
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s3-016",
+  "store_id": "s3",
+  "name": "Vegan Brownies",
+  "category": "dessert",
+  "price": 8.99,
+  "servings": 6,
+  "dietary_tags": [
+   "dairy_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s3-017",
+  "store_id": "s3",
+  "name": "Cheesecake",
+  "category": "dessert",
+  "price": 17.99,
+  "servings": 8,
+  "dietary_tags": [
+   "nut_free",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s3-018",
+  "store_id": "s3",
+  "name": "Fruit Cup",
+  "category": "dessert",
+  "price": 4.49,
+  "servings": 1,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s3-019",
+  "store_id": "s3",
+  "name": "Vanilla Ice Cream Pint",
+  "category": "dessert",
+  "price": 7.49,
+  "servings": 4,
+  "dietary_tags": [
+   "gluten_free",
+   "nut_free",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s3-020",
+  "store_id": "s3",
+  "name": "Tortilla Chips",
+  "category": "snack",
+  "price": 4.49,
+  "servings": 6,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s3-021",
+  "store_id": "s3",
+  "name": "Salsa",
+  "category": "snack",
+  "price": 5.49,
+  "servings": 6,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s3-022",
+  "store_id": "s3",
+  "name": "Mixed Nuts",
+  "category": "snack",
+  "price": 10.49,
+  "servings": 8,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s3-023",
+  "store_id": "s3",
+  "name": "Popcorn",
+  "category": "snack",
+  "price": 3.99,
+  "servings": 4,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s3-024",
+  "store_id": "s3",
+  "name": "Cheese Platter",
+  "category": "snack",
+  "price": 21.99,
+  "servings": 8,
+  "dietary_tags": [
+   "gluten_free",
+   "nut_free",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s3-025",
+  "store_id": "s3",
+  "name": "Bananas",
+  "category": "produce",
+  "price": 2.49,
+  "servings": 6,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s3-026",
+  "store_id": "s3",
+  "name": "Apples 3lb",
+  "category": "produce",
+  "price": 6.99,
+  "servings": 8,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s3-027",
+  "store_id": "s3",
+  "name": "Avocados 4ct",
+  "category": "produce",
+  "price": 7.99,
+  "servings": 4,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s3-028",
+  "store_id": "s3",
+  "name": "Baby Spinach",
+  "category": "produce",
+  "price": 4.49,
+  "servings": 4,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": false
+ },
+ {
+  "id": "s3-029",
+  "store_id": "s3",
+  "name": "Strawberries",
+  "category": "produce",
+  "price": 5.99,
+  "servings": 4,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s3-030",
+  "store_id": "s3",
+  "name": "Spaghetti",
+  "category": "pantry",
+  "price": 2.49,
+  "servings": 8,
+  "dietary_tags": [
+   "dairy_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s3-031",
+  "store_id": "s3",
+  "name": "Marinara Sauce",
+  "category": "pantry",
+  "price": 4.99,
+  "servings": 6,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s3-032",
+  "store_id": "s3",
+  "name": "Rice 2lb",
+  "category": "pantry",
+  "price": 3.99,
+  "servings": 10,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s3-033",
+  "store_id": "s3",
+  "name": "Peanut Butter",
+  "category": "pantry",
+  "price": 5.49,
+  "servings": 16,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s3-034",
+  "store_id": "s3",
+  "name": "Gluten-Free Pasta",
+  "category": "pantry",
+  "price": 4.49,
+  "servings": 6,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ },
+ {
+  "id": "s3-035",
+  "store_id": "s3",
+  "name": "Olive Oil",
+  "category": "pantry",
+  "price": 12.49,
+  "servings": 30,
+  "dietary_tags": [
+   "dairy_free",
+   "gluten_free",
+   "nut_free",
+   "vegan",
+   "vegetarian"
+  ],
+  "in_stock": true
+ }
+]

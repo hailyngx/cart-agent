@@ -1,0 +1,45 @@
+{
+ "stores": {
+  "s1": {
+   "name": "FreshMart",
+   "kind": "grocery",
+   "price_mult": 1.0
+  },
+  "s2": {
+   "name": "Green Bowl Kitchen",
+   "kind": "prepared foods",
+   "price_mult": 1.25
+  },
+  "s3": {
+   "name": "Corner Market",
+   "kind": "convenience",
+   "price_mult": 1.3
+  }
+ },
+ "addresses": {
+  "100 Market St": "A",
+  "2200 Mission St": "B",
+  "800 Sunset Blvd": "C",
+  "45 Treasure Island Rd": "D"
+ },
+ "eta_minutes": {
+  "s1": {
+   "A": 40,
+   "B": 50,
+   "C": 70,
+   "D": 95
+  },
+  "s2": {
+   "A": 30,
+   "B": 45,
+   "C": 60,
+   "D": 80
+  },
+  "s3": {
+   "A": 15,
+   "B": 20,
+   "C": 35,
+   "D": null
+  }
+ }
+}
