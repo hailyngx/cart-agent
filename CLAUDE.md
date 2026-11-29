@@ -5,15 +5,16 @@ clarifying question. Problem: `PROMPT.md`. Design, metric and timebox: `DESIGN.m
 
 ## Commands
 ```bash
-python3 evals/check_labels.py                     # verify case labels (run after editing cases or catalog)
-python3 evals/run_eval.py --agent trial.agent:run --label "<what changed>"          # full eval, 1 trial
-python3 evals/run_eval.py --agent trial.agent:run --trials 3 --workers 8 --label "<...>"  # for claims
-python3 evals/run_eval.py --agent trial.agent:run --ids g01 t06 --no-record         # debug a few cases
-python3 evals/run_eval.py --agent evals.baselines:greedy_keyword --label "floor"    # non-LLM floor
-python3 -m pytest -q                              # unit tests (if any)
-python3 data/make_catalog.py                      # regenerate catalog (seeded; don't change casually)
+.venv/bin/python evals/check_labels.py                     # verify case labels (run after editing cases or catalog)
+.venv/bin/python evals/run_eval.py --agent trial.agent:run --label "<what changed>"          # full eval, 1 trial
+.venv/bin/python evals/run_eval.py --agent trial.agent:run --trials 3 --workers 8 --label "<...>"  # for claims
+.venv/bin/python evals/run_eval.py --agent trial.agent:run --ids g01 t06 --no-record         # debug a few cases
+.venv/bin/python evals/run_eval.py --agent evals.baselines:greedy_keyword --label "floor"    # non-LLM floor
+.venv/bin/python -m pytest -q                              # unit tests (if any)
+.venv/bin/python data/make_catalog.py                      # regenerate catalog (seeded; don't change casually)
 ```
-Python 3.9: no `X | Y` type syntax, no `match`. Use `from __future__ import annotations`.
+Python: `.venv/bin/python` (Python 3.13, `anthropic` SDK; set up with `uv venv --python 3.13 .venv && uv pip install --python .venv/bin/python -r requirements.txt`).
+Keep harness code 3.9-compatible (`from __future__ import annotations`, no `match`). Real LLM runs need `ANTHROPIC_API_KEY` in the env, and **every eval run costs money, so check before full or `--trials 3` runs.**
 
 ## Layout
 - `trial/tools.py`: `ToolSession` (search_items, get_item, get_delivery_eta, add/remove/view cart). It records `seen_ids` for the grounding check.
