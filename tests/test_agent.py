@@ -65,12 +65,18 @@ def test_clarify_empties_cart():
     assert t.cart == {}
 
 
-def test_terminal_tool_skips_other_tools():
-    c = FakeClient([resp(tu("ask_clarifying_question", question="q", reason="r"),
-                         tu("add_to_cart", item_id=ITEM, qty=1))])
+def test_terminal_after_other_tool_runs_tool_then_submits():
+    c = FakeClient([resp(tu("add_to_cart", item_id=ITEM, qty=1), tu("submit_cart", summary="s"))])
     t = ToolSession()
-    agent.run(REQ, t, client=c)
-    assert t.cart == {}
+    out = agent.run(REQ, t, client=c)
+    assert out["type"] == "cart" and ITEM in t.cart and len(c.kwargs) == 1
+
+
+def test_clarify_with_other_tool_same_turn_empties_cart():
+    c = FakeClient([resp(tu("add_to_cart", item_id=ITEM, qty=1), tu("ask_clarifying_question", question="q", reason="r"))])
+    t = ToolSession()
+    out = agent.run(REQ, t, client=c)
+    assert out["type"] == "clarify" and out["question"] == "q" and t.cart == {} and len(c.kwargs) == 1
 
 
 def test_unknown_tool_and_bad_args_are_errors():
@@ -92,15 +98,46 @@ def test_turn_limit(monkeypatch):
     assert out["usage"]["llm_calls"] == 3
 
 
-def test_end_turn_empty_cart_clarifies():
-    c = FakeClient([resp(text("Which store do you prefer?"), stop="end_turn")])
+def test_text_only_end_turn_nudges_once_then_errors():
+    c = FakeClient([resp(text("Which store?"), stop="end_turn"), resp(text("Hmm"), stop="end_turn")])
     out = agent.run(REQ, ToolSession(), client=c)
-    assert out["type"] == "clarify" and "store" in out["question"]
+    assert out["type"] == "error" and out["note"] == "no_terminal_tool"
+    assert len(c.kwargs) == 2
+    assert c.kwargs[1]["messages"][-1] == {"role": "user", "content": agent.NUDGE}
 
 
-def test_end_turn_with_cart_is_cart():
-    c = FakeClient([resp(tu("add_to_cart", item_id=ITEM, qty=1)), resp(text("ok"), stop="end_turn")])
-    assert agent.run(REQ, ToolSession(), client=c)["type"] == "cart"
+def test_nudge_then_submit_is_cart():
+    c = FakeClient([resp(tu("add_to_cart", item_id=ITEM, qty=1)), resp(text("ok"), stop="end_turn"),
+                    resp(tu("submit_cart", summary="s"))])
+    out = agent.run(REQ, ToolSession(), client=c)
+    assert out["type"] == "cart" and out["usage"]["turns"] == 3
+    assert c.kwargs[2]["messages"][-1]["content"] == agent.NUDGE
+
+
+def test_timeout_passed_to_llm(monkeypatch):
+    seen = []
+
+    class WO(FakeClient):
+        def with_options(self, **kw):
+            seen.append(kw)
+            return self
+    c = WO([resp(tu("submit_cart", summary="s"))])
+    agent.run(REQ, ToolSession(), client=c)
+    assert seen and seen[0]["max_retries"] == 1 and 5 <= seen[0]["timeout"] <= 60
+    # fake without with_options still works, no timeout kwarg leaks
+    c2 = FakeClient([resp(tu("submit_cart", summary="s"))])
+    agent.run(REQ, ToolSession(), client=c2)
+    assert "timeout" not in c2.kwargs[0]
+
+
+def test_search_limit_capped():
+    class T:
+        def search_items(self, q, store_id=None, filters=None, limit=20):
+            self.limit = limit
+            return []
+    t = T()
+    agent._dispatch("search_items", {"query": "x", "limit": 999}, t)
+    assert t.limit == 50
 
 
 def test_refusal_and_max_tokens():

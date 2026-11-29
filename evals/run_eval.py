@@ -75,6 +75,7 @@ def run_one(agent, case: dict, trial: int, timeout: float) -> dict:
         "question": result.get("question"), "cart": tools.view_cart(_log=False), "store_ids":
             sorted({i.split("-")[0] for i in tools.cart}), "tool_calls": len(tools.calls),
         "llm_calls": usage.get("llm_calls", 0), "cost_usd": usage.get("cost_usd", 0.0),
+        "usage": usage, "note": result.get("note"),
         "latency_s": round(latency, 3), "error": error,
     }
 
@@ -95,7 +96,11 @@ def summarize(rows: list, trials: int) -> dict:
     for r in rows:
         buckets[r["bucket"]].append(r["passed"])
     fails = Counter(f for r in rows for f in r["failed"])
+    cr = sum((r.get("usage") or {}).get("cache_read_input_tokens", 0) for r in rows)
+    denom = sum((r.get("usage") or {}).get(k, 0) for r in rows
+                for k in ("input_tokens", "cache_read_input_tokens", "cache_creation_input_tokens"))
     return {
+        "cache_read_share": 100 * cr / denom if denom else 0,
         "n_cases": len(rows) // trials, "trials": trials,
         "valid_rate": statistics.mean(rates), "valid_std": statistics.pstdev(rates) if len(rates) > 1 else 0.0,
         "by_bucket": {b: 100 * sum(v) / len(v) for b, v in sorted(buckets.items())},
@@ -113,7 +118,9 @@ def main() -> None:
     ap.add_argument("--label", default=None)
     ap.add_argument("--trials", type=int, default=1)
     ap.add_argument("--workers", type=int, default=1)
-    ap.add_argument("--timeout", type=float, default=120)
+    # 300 = worst case of the agent's 90s soft budget plus 2 attempts x 60s on the last call (270s), so the
+    # harness never abandons a thread that is still spending.
+    ap.add_argument("--timeout", type=float, default=300)
     ap.add_argument("--ids", nargs="*")
     ap.add_argument("--buckets", nargs="*", choices=["typical", "tight", "impossible", "ambiguous"])
     ap.add_argument("--no-record", action="store_true", help="write nothing (no jsonl, no RESULTS.md row)")
@@ -137,7 +144,7 @@ def main() -> None:
     print(f"VALID-CART RATE: {s['valid_rate']:.1f}%" + (f"  (±{s['valid_std']:.1f} across trials)" if a.trials > 1 else ""))
     print("by bucket:   " + "  ".join(f"{b} {v:.0f}%" for b, v in s["by_bucket"].items()))
     print(f"cost/task ${s['cost_per_task']:.4f}   llm calls/task {s['llm_calls']:.1f}   "
-          f"latency p50 {s['p50_s']:.2f}s p95 {s['p95_s']:.2f}s   errors/timeouts {s['errors']}")
+          f"cache-read {s['cache_read_share']:.0f}%   latency p50 {s['p50_s']:.2f}s p95 {s['p95_s']:.2f}s   errors/timeouts {s['errors']}")
     print("failed checks: " + (", ".join(f"{k} x{v}" for k, v in s["fail_counts"].items()) or "none"))
     failing = sorted({r["id"] for r in rows if not r["passed"]})
     print("failing cases: " + (" ".join(failing) or "none"))

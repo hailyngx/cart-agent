@@ -14,6 +14,7 @@ MAX_TURNS = int(os.environ.get("CART_MAX_TURNS", "12"))
 # so a slow case ends cleanly (and stops spending) instead of being abandoned mid-run by the harness.
 TIME_BUDGET_S = float(os.environ.get("CART_TIME_BUDGET_S", "90"))
 MAX_TOKENS = 16000
+NUDGE = "You must finish by calling submit_cart (if the cart is final) or ask_clarifying_question."
 
 DIETS = ["vegan", "vegetarian", "gluten_free", "dairy_free", "nut_free"]
 CATEGORIES = ["main", "side", "drink", "dessert", "snack", "produce", "pantry"]
@@ -28,7 +29,7 @@ Never invent item ids.
 - Call get_delivery_eta for the chosen store and the delivery address. If the request has a deadline, \
 now + ETA (minutes) must be at or before the deadline. A store that does not deliver to the address is unusable.
 - Budget means the item subtotal only (no tax or fees). Stay within it.
-- Total servings of meal items (mains) must cover the headcount (for snack requests, snack servings).
+- Make sure there are enough servings (see each item's servings field) of the food the customer asked for to feed everyone.
 - Honor dietary needs for everyone, or for the stated number of people if only some have them.
 - Include any explicitly requested items or categories.
 - Before finishing, call view_cart and check every constraint against it, then call submit_cart.
@@ -118,7 +119,7 @@ def _dispatch(name: str, args, tools):
             if bad:
                 raise ValueError(f"unknown dietary tags {bad}; valid: {DIETS}")
         return tools.search_items(_req(args, "query", str), store_id=_opt(args, "store_id", str),
-                                  filters=filters, limit=_opt(args, "limit", int, 20))
+                                  filters=filters, limit=min(_opt(args, "limit", int, 20), 50))
     if name == "get_item":
         r = tools.get_item(_req(args, "item_id", str))
         return r if r is not None else {"error": "item not found"}
@@ -142,10 +143,6 @@ def _first_message(request: dict) -> str:
             f"Current time (now): {request['now']}")
 
 
-def _text_of(content) -> str:
-    return " ".join(b.text for b in content if getattr(b, "type", None) == "text" and getattr(b, "text", "")).strip()
-
-
 def run(request: dict, tools, client=None) -> dict:
     llm = LLM(client)
     try:
@@ -159,6 +156,8 @@ def _loop(request: dict, tools, llm: LLM) -> dict:
     t0 = time.time()
     messages = [{"role": "user", "content": _first_message(request)}]
     turns = 0
+    nudged = False
+    terminal_names = ("submit_cart", "ask_clarifying_question")
 
     def done(result: dict, note=None) -> dict:
         result["usage"] = llm.usage()
@@ -168,10 +167,11 @@ def _loop(request: dict, tools, llm: LLM) -> dict:
         return result
 
     while turns < MAX_TURNS:
-        if time.time() - t0 > TIME_BUDGET_S:
+        remaining = TIME_BUDGET_S - (time.time() - t0)
+        if remaining <= 0:
             return done({"type": "error", "note": "time_budget"})
         turns += 1
-        resp = llm.create(model=MODEL, max_tokens=MAX_TOKENS, system=SYSTEM_PROMPT, tools=TOOLS,
+        resp = llm.create(timeout=min(60, max(5, remaining)), model=MODEL, max_tokens=MAX_TOKENS, system=SYSTEM_PROMPT, tools=TOOLS,
                           messages=messages, output_config={"effort": EFFORT},
                           cache_control={"type": "ephemeral"})
         stop = resp.stop_reason
@@ -188,28 +188,31 @@ def _loop(request: dict, tools, llm: LLM) -> dict:
             continue
         if not uses:
             if stop == "end_turn" or stop == "stop_sequence":
-                if tools.cart:
-                    return done({"type": "cart"}, "end_turn_no_submit")
-                return done({"type": "clarify",
-                             "question": _text_of(resp.content) or "Could you tell me more about what you need?"},
-                            "end_turn_no_submit")
+                # Never infer cart/clarify from free text: demand a terminal tool, once.
+                if nudged:
+                    return done({"type": "error", "note": "no_terminal_tool"})
+                nudged = True
+                messages.append({"role": "user", "content": NUDGE})
+                continue
             return done({"type": "error", "note": f"unexpected_stop:{stop}"})
 
-        for b in uses:  # terminal tool: execute nothing else this turn
-            if b.name == "submit_cart":
-                return done({"type": "cart"})
-            if b.name == "ask_clarifying_question":
-                tools.cart.clear()  # never leave a draft cart behind when asking
-                q = (b.input or {}).get("question") if isinstance(b.input, dict) else None
-                return done({"type": "clarify", "question": q or "Could you tell me more about what you need?"})
-
+        # Run every non-terminal tool first (in order), then honor the FIRST terminal tool.
         results = []
         for b in uses:
+            if b.name in terminal_names:
+                continue
             try:
                 out = _dispatch(b.name, b.input, tools)
                 results.append({"type": "tool_result", "tool_use_id": b.id, "content": json.dumps(out)})
             except Exception as e:  # bad input / unknown tool / tool crash -> let the model recover
                 results.append({"type": "tool_result", "tool_use_id": b.id, "is_error": True,
                                 "content": f"{type(e).__name__}: {e}"})
+        term = next((b for b in uses if b.name in terminal_names), None)
+        if term is not None:  # no further API call, so no tool_results needed
+            if term.name == "submit_cart":
+                return done({"type": "cart"})
+            tools.cart.clear()  # never leave a draft cart behind when asking
+            q = (term.input or {}).get("question") if isinstance(term.input, dict) else None
+            return done({"type": "clarify", "question": q or "Could you tell me more about what you need?"})
         messages.append({"role": "user", "content": results})
     return done({"type": "error", "note": "turn_limit"})

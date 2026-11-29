@@ -24,9 +24,12 @@ class LLM:
         self.client = client if client is not None else anthropic.Anthropic()
         self.calls: list = []
 
-    def create(self, **kwargs):
+    def create(self, timeout=None, **kwargs):
         t0 = time.time()
-        resp = self.client.messages.create(**kwargs)
+        if timeout is not None and hasattr(self.client, "with_options"):
+            resp = self.client.with_options(timeout=timeout, max_retries=1).messages.create(**kwargs)
+        else:  # e.g. test fakes: no per-request options
+            resp = self.client.messages.create(**kwargs)
         latency = time.time() - t0
         u = getattr(resp, "usage", None)
         model = kwargs.get("model")
