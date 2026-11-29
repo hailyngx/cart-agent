@@ -30,6 +30,7 @@ Never invent item ids.
 now + ETA (minutes) must be at or before the deadline. A store that does not deliver to the address is unusable.
 - Budget means the item subtotal only (no tax or fees). Stay within it.
 - Make sure there are enough servings (see each item's servings field) of the food the customer asked for to feed everyone.
+- A meal (breakfast, lunch or dinner) means ready-to-eat main dishes (category main) with enough servings for everyone; sides, snacks, desserts and drinks can be added but don't count toward feeding people. Only use cooking ingredients instead when the customer asks for groceries or ingredients to cook.
 - Honor dietary needs for everyone, or for the stated number of people if only some have them.
 - Include any explicitly requested items or categories.
 - Before finishing, call view_cart and check every constraint against it, then call submit_cart.
