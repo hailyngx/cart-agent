@@ -54,6 +54,7 @@
   .node.wide { font-size: 14.5px; } .node.wide b { display: inline; }
   .tag { font-style: normal; font-size: 12px; color: var(--muted); font-weight: 400; }
   .arr { align-self: center; color: var(--muted); font-size: 20px; }
+  .od .card { padding: 12px 16px; } .od h3 { font-size: 17px; margin-bottom: 4px; } .od p { font-size: 14.5px; margin: 0 0 6px; line-height: 1.35; }
   table.tt { font-size: 15px; } table.tt th { font-size: 12px; padding: 6px 10px; } table.tt td { padding: 5px 10px; }
   .notes { display: none; position: fixed; left: 0; right: 0; bottom: 0; max-height: 38vh; overflow: auto;
     background: #111; color: #eee; padding: 16px 24px; font-size: 16px; line-height: 1.5; z-index: 10; }
@@ -303,9 +304,20 @@
     <tr><td>4</td><td>Model and effort sweep (Sonnet 5.5, Haiku 5.5, low effort)</td><td>Same score for less money?</td><td class="num">~$5</td></tr>
     <tr><td>5</td><td>Calibrated LLM judge for cart quality</td><td>Validity ≠ a cart people want</td><td class="num">~$3 + labels</td></tr>
   </table>
-  <p class="small muted" style="margin-top:16px">For you: does "party for 20" need main dishes? Does a clarifying question count as success, or do you want a best-effort cart plus stated assumptions?</p>
+  <div class="lane-label" style="margin-top:18px">Open design decisions: I'd like your call</div>
+  <div class="cols3 od">
+    <div class="card"><h3>What counts as a meal?</h3>
+      <p><b>Strict</b> (main dishes only): fewer "pasta for dinner" surprises, but misses parties and snack-style requests. <b>Lenient</b> (any food that feeds everyone): more coverage, more silent reinterpretation.</p>
+      <p class="muted">Decides: validator rules + labels, e.g. "party for 20"</p></div>
+    <div class="card"><h3>Ask, or best-effort cart?</h3>
+      <p><b>Ask</b>: protects trust, costs a turn and some conversion. <b>Closest cart + stated assumptions</b>: faster, but the customer must catch the change.</p>
+      <p class="muted">Decide by A/B: checkout rate vs. edit / cancel rate</p></div>
+    <div class="card"><h3>How is "good" judged?</h3>
+      <p><b>Code validator</b>: exact and free, but blind to taste and to facts in questions. <b>Calibrated LLM judge</b> on top: catches quality, adds cost and variance.</p>
+      <p class="muted">Decides: what ships behind the guardrail gate</p></div>
+  </div>
   <div class="foot"><span>Next steps</span><span>10</span></div>
-  <div class="notes">End on the questions for them: it turns Q&amp;A into a conversation. If short on time, skip slide 8.</div>
+  <div class="notes">End on the three open decisions and hand them over: "Here's where I'd want your product judgment." Each is a real tradeoff with a way to decide it, not a gap I forgot. That turns Q&amp;A into a design conversation. If short on time, skip slide 8.</div>
 </section>
 
 </div>
