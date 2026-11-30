@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cart Builder Agent: work trial readout</title>
+<style>
+  :root {
+    --ink: #1d1d1f; --muted: #5f6368; --line: #e3e3e6; --bg: #ffffff; --page: #f4f4f6;
+    --accent: #d6371f; --good: #1e7d4f; --bad: #b3261e; --warn: #8a5a00; --chip: #f1f1f4;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--page); color: var(--ink);
+    font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  .deck { height: 100%; display: flex; align-items: center; justify-content: center; }
+  .slide { display: none; flex: none; width: 1280px; height: 720px; background: var(--bg); padding: 56px 72px 48px;
+    position: relative; box-shadow: 0 2px 24px rgba(0,0,0,.08); border-radius: 6px; overflow: hidden;
+    transform-origin: center center; }
+  .slide.active { display: flex; flex-direction: column; }
+  .kicker { font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 8px; }
+  h1 { font-size: 44px; line-height: 1.12; margin: 0 0 18px; font-weight: 700; letter-spacing: -.01em; }
+  h2 { font-size: 34px; line-height: 1.15; margin: 0 0 22px; font-weight: 700; letter-spacing: -.01em; }
+  h3 { font-size: 19px; margin: 0 0 8px; }
+  p, li { font-size: 21px; }
+  ul { margin: 0; padding-left: 24px; } li { margin: 0 0 10px; }
+  .muted { color: var(--muted); } .small { font-size: 16px; } .tiny { font-size: 13px; }
+  .good { color: var(--good); font-weight: 600; } .bad { color: var(--bad); font-weight: 600; } .warn { color: var(--warn); font-weight: 600; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+  .cols3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .card { border: 1px solid var(--line); border-radius: 8px; padding: 18px 20px; background: #fff; }
+  .card p, .card li { font-size: 18px; }
+  table { border-collapse: collapse; width: 100%; font-size: 19px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 14px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 600; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.hl td { background: #fbf3f1; font-weight: 600; }
+  .big { font-size: 96px; font-weight: 800; letter-spacing: -.03em; line-height: 1; }
+  .chip { display: inline-block; background: var(--chip); border-radius: 999px; padding: 2px 12px; font-size: 15px; margin: 0 6px 6px 0; }
+  .quote { border-left: 4px solid var(--line); padding: 6px 0 6px 16px; color: #333; font-size: 18px; margin: 8px 0; }
+  .foot { position: absolute; left: 72px; right: 72px; bottom: 20px; display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); }
+  .flow { display: flex; align-items: stretch; gap: 14px; margin: 6px 0 18px; }
+  .box { border: 2px solid var(--ink); border-radius: 8px; padding: 12px 14px; font-size: 17px; flex: 1; background: #fff; }
+  .box.soft { border-color: var(--line); background: #fafafa; }
+  .box.acc { border-color: var(--accent); }
+  .arrow { align-self: center; font-size: 26px; color: var(--muted); }
+  .notes { display: none; position: fixed; left: 0; right: 0; bottom: 0; max-height: 38vh; overflow: auto;
+    background: #111; color: #eee; padding: 16px 24px; font-size: 16px; line-height: 1.5; z-index: 10; }
+  body.show-notes .notes.current { display: block; }
+  .hint { position: fixed; top: 10px; right: 14px; font-size: 12px; color: var(--muted); }
+  @media print {
+    @page { size: 1280px 720px; margin: 0; }
+    html, body { background: #fff; } .hint, .notes { display: none !important; }
+    .deck { display: block; height: auto; } .slide { display: flex !important; flex-direction: column; box-shadow: none; border-radius: 0; transform: none !important; page-break-after: always; }
+  }
+</style>
+</head>
+<body>
+<div class="hint">← → to move · N for speaker notes · P to print/PDF</div>
+<div class="deck" id="deck">
+
+<!-- 1 -->
+<section class="slide">
+  <div class="kicker">Work trial readout · Cart Builder Agent</div>
+  <h1>From "dinner for 4, one vegetarian, under $60" to a valid cart, or the right question</h1>
+  <div class="cols" style="margin-top:18px">
+    <div>
+      <div class="big">97.5%</div>
+      <p class="muted" style="margin-top:8px">valid-cart rate on 40 held-out-style cases<br>(baseline 85.0% · rule-based floor 45.0%)</p>
+    </div>
+    <div class="card">
+      <ul>
+        <li>~$0.05 and ~9 s per request, with 3–4 LLM calls</li>
+        <li>Single agent on Claude Opus 5.5 with 9 tools, 2 of which end the task</li>
+        <li>Deterministic validator, with labels proven by an exact solver</li>
+        <li><span class="warn">Caveat:</span> one run per version, 3-trial confirmation pending</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Mock trial · rehearsal</span><span>1</span></div>
+  <div class="notes">30 seconds. Lead with the number and the caveat in the same breath. "97.5% on my eval set, single run. Here's how I know what that number means and doesn't mean."</div>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <div class="kicker">Problem &amp; success metric</div>
+  <h2>Customers know the goal, not the items</h2>
+  <div class="cols">
+    <div>
+      <h3>One success metric: <span style="color:var(--accent)">valid-cart rate</span></h3>
+      <p class="small muted" style="margin-top:0">The share of cases where the outcome is right, judged by deterministic checks:</p>
+      <ul class="small">
+        <li><b>Satisfiable requests</b> must produce a cart that passes every check: budget · diet · in stock · single store · ETA ≤ deadline · servings ≥ headcount · <b>every item came from a tool call</b></li>
+        <li><b>Impossible or ambiguous requests</b> must produce a clarifying question, with no cart left behind</li>
+      </ul>
+      <p class="small muted">Tracked but not optimized: $/task, p50/p95 latency, LLM calls</p>
+    </div>
+    <div>
+      <h3>Assumptions I made (and would confirm)</h3>
+      <ul class="small">
+        <li>Budget = item subtotal, no tax or fees</li>
+        <li>One store per cart</li>
+        <li>A meal means ready-to-eat main dishes</li>
+        <li>On a vague or impossible request, <b>ask, don't guess</b></li>
+      </ul>
+      <h3 style="margin-top:18px">Non-goals today</h3>
+      <p class="small">Checkout and payment · memory · multi-store carts · UI · fine-tuning/RL</p>
+    </div>
+  </div>
+  <div class="foot"><span>Problem</span><span>2</span></div>
+  <div class="notes">The key choice: one metric, computed by code, not an LLM judge. Everything else is a guardrail. The "ask, don't guess" policy is a product decision, and it's my question #2 for you.</div>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <div class="kicker">What I built</div>
+  <h2>One agent, a tool loop, and a harness I trust more than the agent</h2>
+  <div class="flow">
+    <div class="box soft"><b>Request</b><br><span class="small">text + address + current time</span></div>
+    <div class="arrow">→</div>
+    <div class="box acc"><b>Agent loop</b> · Opus 5.5, effort medium<br><span class="small">static system prompt (cached) · ≤12 turns · 90 s budget · 60 s per call</span></div>
+    <div class="arrow">⇄</div>
+    <div class="box"><b>Tools</b><br><span class="small">search · get_item · ETA · add/remove/view cart</span></div>
+    <div class="arrow">→</div>
+    <div class="box"><b>Ends only via</b><br><span class="small"><code>submit_cart</code> or <code>ask_clarifying_question</code></span></div>
+  </div>
+  <div class="cols3">
+    <div class="card"><h3>Grounding</h3><p>The tool session records every item it returns. Any cart item the agent never saw fails the check.</p></div>
+    <div class="card"><h3>Cost visibility</h3><p>One wrapper makes every API call and logs tokens, cache reads, $ and latency. Spend is counted even when a case errors.</p></div>
+    <div class="card"><h3>Reversible choices</h3><p>Model, effort, turns and budget are env vars, so swapping models needs no code change.</p></div>
+  </div>
+  <div class="foot"><span>Architecture</span><span>3</span></div>
+  <div class="notes">Why not multi-agent: baseline errors showed no context overload, so splitting would add cost and latency with nothing to fix. Why terminal tools: the agent can't "end by talking", and the outcome is always explicit. That came straight out of a review finding (slide 8).</div>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <div class="kicker">How I evaluated</div>
+  <h2>I wrote the 40 cases first, then proved the harness before trusting a number</h2>
+  <div class="cols">
+    <div>
+      <table>
+        <tr><th>Bucket</th><th class="num">n</th><th>Right answer</th><th>Tests</th></tr>
+        <tr><td>typical</td><td class="num">14</td><td>cart</td><td class="small">the 15 given examples</td></tr>
+        <tr><td>tight</td><td class="num">10</td><td>cart</td><td class="small">$0.02 budget slack, deadline at cutoff, out-of-stock trap, nut trap</td></tr>
+        <tr><td>impossible</td><td class="num">8</td><td>question</td><td class="small">no store fast enough, diet impossible, budget too low</td></tr>
+        <tr><td>ambiguous</td><td class="num">8</td><td>question</td><td class="small">no headcount, conflicts (vegan + chicken)</td></tr>
+      </table>
+      <p class="small muted">An exact min-cost solver proves every "cart" label is satisfiable and every "impossible" label isn't.</p>
+    </div>
+    <div>
+      <h3>Harness self-tests</h3>
+      <table>
+        <tr><th>Fake agent</th><th class="num">Score</th><th>Proves</th></tr>
+        <tr><td>cheats with labels</td><td class="num">100%</td><td class="small">labels and validator agree</td></tr>
+        <tr><td>always asks</td><td class="num">40%</td><td class="small">refusing isn't rewarded beyond its share</td></tr>
+        <tr><td>hallucinates item</td><td class="num">0%</td><td class="small">grounding check fires</td></tr>
+        <tr><td>keyword rules</td><td class="num">45%</td><td class="small">the floor to beat</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="foot"><span>Evaluation</span><span>4</span></div>
+  <div class="notes">This is the slide I'd defend hardest. "Always ask" scoring 40% is why I always show buckets, not just the total. Known gap: the validator checks validity, not taste, and it doesn't grade the facts inside questions (see slide 7).</div>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <div class="kicker">Results</div>
+  <h2>One prompt line took the agent from 85.0% to 97.5%</h2>
+  <table>
+    <tr><th>Run</th><th class="num">Valid</th><th class="num">Typical</th><th class="num">Tight</th><th class="num">Impossible</th><th class="num">Ambiguous</th><th class="num">$/task</th><th class="num">Calls</th><th class="num">p95</th></tr>
+    <tr><td>Keyword-rule floor</td><td class="num">45.0%</td><td class="num">43</td><td class="num">50</td><td class="num">12</td><td class="num">75</td><td class="num">$0</td><td class="num">0</td><td class="num">–</td></tr>
+    <tr><td>Baseline: Opus 5.5, medium</td><td class="num">85.0%</td><td class="num">100</td><td class="num">70</td><td class="num">62</td><td class="num">100</td><td class="num">$0.057</td><td class="num">4.1</td><td class="num">16.1 s</td></tr>
+    <tr class="hl"><td>Iter 1: "a meal = ready-to-eat mains"</td><td class="num">97.5%</td><td class="num">100</td><td class="num">90</td><td class="num">100</td><td class="num">100</td><td class="num">$0.049</td><td class="num">3.7</td><td class="num">11.6 s</td></tr>
+  </table>
+  <div class="cols" style="margin-top:22px">
+    <div class="card"><h3 class="good">What I'd stand behind</h3><p>5 cases fixed, 0 broken, all of them the failure mode I predicted. No extra questions on cart cases, so this isn't "ask more to score more."</p></div>
+    <div class="card"><h3 class="warn">What I wouldn't claim yet</h3><p>Each version ran once (n=40). A sign test gives p≈0.06. The cost and latency drop comes mostly from fewer calls on impossible cases and a different day, so it isn't robust. The 3-trial confirmation costs ~$7.</p></div>
+  </div>
+  <div class="foot"><span>Results · cache reads ~67–70% of input tokens</span><span>5</span></div>
+  <div class="notes">Say the caveat before they ask. One run was invalidated: the Mac slept mid-run, causing 36 connection errors. The harness now marks any run with >10% infrastructure errors INVALID, because infra failures aren't agent failures.</div>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <div class="kicker">Error analysis → the one change</div>
+  <h2>All 6 baseline failures had one root cause: ingredients and snacks counted as "dinner"</h2>
+  <table>
+    <tr><th style="width:30%">Request</th><th style="width:35%">Baseline</th><th>Iteration 1</th></tr>
+    <tr><td>Vegan, nut-free dinner for 4, under $10</td><td class="bad">spaghetti + marinara + spinach</td><td class="good">veggie burgers 4-pack + bananas ($9.98)</td></tr>
+    <tr><td>Vegan dinner for 4 in the next 25 min</td><td class="bad">pasta, salad, brownies from Corner Market: quietly changed the request</td><td class="good">asks: only Corner Market is fast enough and it has no vegan mains; wait 45 min or have sides?</td></tr>
+    <tr><td>From Corner Market: GF vegan dinner for 2</td><td class="bad">GF pasta + salad + fruit cups</td><td class="good">asks: no vegan + GF mains there; use another store?</td></tr>
+    <tr><td>Party for 20, drinks + dessert, &lt;$50</td><td class="bad">chips, cookies, drinks</td><td class="warn">same. "Party" isn't defined, so I'm asking you, not tuning to the label</td></tr>
+  </table>
+  <p class="small muted" style="margin-top:16px">The fix was one sentence taken from my written design assumption. I didn't add the <code>check_cart</code> tool from my plan: exposing the validator's rules would be teaching to the test.</p>
+  <div class="foot"><span>Error analysis</span><span>6</span></div>
+  <div class="notes">The scary failure is row 2: the customer asked for a vegan dinner, and the baseline sent pasta ingredients without saying so. In product terms that's worse than a refusal. Mention that the prompt line partly mirrors the validator ("category main"), and that I'd test breakfast, "taco ingredients" and "groceries for the week" next, where this line could misfire.</div>
+</section>
+
+<!-- 7 -->
+<section class="slide">
+  <div class="kicker">Key decisions &amp; tradeoffs</div>
+  <h2>Chose X over Y because…, and when I'd revisit</h2>
+  <table class="small">
+    <tr><th style="width:24%">Chose</th><th style="width:22%">Over</th><th style="width:30%">Because</th><th>Revisit if</th></tr>
+    <tr><td>Single agent</td><td>Router + specialists</td><td>No error showed context overload; fewer calls</td><td>Domains grow (grocery vs. restaurant tools diverge)</td></tr>
+    <tr><td>Deterministic validator</td><td>LLM judge</td><td>Free, exact, no judge variance</td><td>Grading taste or quality: add a calibrated judge on top</td></tr>
+    <tr><td>Explicit end tools + one nudge</td><td>Infer the outcome from text</td><td>Inference could have let 16/40 pass vacuously (review caught it)</td><td>Never</td></tr>
+    <tr><td>Opus 5.5, medium effort, prompt caching</td><td>Cheaper model first</td><td>Correctness first; ~$0.05/task; ~70% cache reads</td><td>Next: Sonnet/Haiku and low-effort sweep at equal score</td></tr>
+    <tr><td>Ask on impossible requests</td><td>Best-effort substitute</td><td>Silent substitution breaks trust</td><td>The product prefers "closest cart + explanation"</td></tr>
+  </table>
+  <p class="small" style="margin-top:14px"><span class="warn">Gap I found:</span> questions can contain wrong facts. One told the customer the cheapest dinner for 6 was ~$18; it's $11.99. The validator doesn't grade question text.</p>
+  <div class="foot"><span>Tradeoffs</span><span>7</span></div>
+  <div class="notes">Pick 2–3 of these to talk through; don't read the table. The wrong-fact example is a good honest moment: it passed my metric and is still wrong. The fix is a grounding check on every number and store claim in the question, verified against the tool results from that turn.</div>
+</section>
+
+<!-- 8 -->
+<section class="slide">
+  <div class="kicker">How I worked</div>
+  <h2>An implementer agent built it, and a skeptic agent tried to break it before I spent money</h2>
+  <div class="cols">
+    <div>
+      <h3>Before the first paid call, review found 3 bugs</h3>
+      <ul class="small">
+        <li><b>Vacuous passes:</b> "ended without a question" was scored as a question, which could inflate 16/40</li>
+        <li><b>Dropped work:</b> items added in the same turn as submit were lost</li>
+        <li><b>Invisible spend:</b> calls kept running after a harness timeout, uncounted</li>
+      </ul>
+      <p class="small">Plus one prompt line that copied the validator's rules: removed.</p>
+    </div>
+    <div>
+      <h3>Guardrails on the process</h3>
+      <ul class="small">
+        <li>One change per run, logged as <i>change → result → keep/revert → why</i></li>
+        <li>Never edit the cases or validator to move a number. The scoring files are unchanged since the first commit.</li>
+        <li>Smoke test 3 cases ($0.18) before the full run ($2.28)</li>
+        <li>Total spend so far: <b>~$5</b></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Process</span><span>8</span></div>
+  <div class="notes">This maps to what the lab published about its own code reviewer: a scout plus a "disprove-it" pass. Keep it short; it's evidence of judgment, not the main story.</div>
+</section>
+
+<!-- 9 -->
+<section class="slide">
+  <div class="kicker">Path to production</div>
+  <h2>What changes when this serves real customers</h2>
+  <div class="cols3">
+    <div class="card"><h3>Ship safely</h3><ul class="small"><li>Shadow mode on real requests</li><li>Small A/B, then ramp</li><li>Customer confirms before checkout (already the end state)</li></ul></div>
+    <div class="card"><h3>Measure online</h3><ul class="small"><li>Same validator on live carts</li><li>Cart → checkout conversion, edit rate, clarification rate</li><li>Grounding of every claim in a question</li></ul></div>
+    <div class="card"><h3>Scale &amp; cost</h3><ul class="small"><li>Search is the token hog: return fewer, ranked items</li><li>Cheaper model for search, strong model to verify</li><li>Live stock and price re-checked at submit</li></ul></div>
+  </div>
+  <div class="foot"><span>Production</span><span>9</span></div>
+  <div class="notes">If asked about latency: ~9 s median now. In a product you'd stream progress and show a partial cart early. If asked about 100× scale: $/task × volume, rate limits, and caching across users (the system prompt and tools are a stable prefix).</div>
+</section>
+
+<!-- 10 -->
+<section class="slide">
+  <div class="kicker">Next, ranked by value per hour</div>
+  <h2>What I'd do with another day</h2>
+  <table>
+    <tr><th>#</th><th>Next step</th><th>Why</th><th class="num">Cost</th></tr>
+    <tr><td>1</td><td>3-trial confirmation of baseline vs iter 1</td><td>Turns "suggestive" into a claim</td><td class="num">~$7</td></tr>
+    <tr><td>2</td><td>Grade facts inside clarifying questions</td><td>Passing questions can still be wrong</td><td class="num">code only</td></tr>
+    <tr><td>3</td><td>New cases: breakfast, taco ingredients, weekly groceries</td><td>Where the meal line could misfire</td><td class="num">~$1</td></tr>
+    <tr><td>4</td><td>Model and effort sweep (Sonnet 5.5, Haiku 5.5, low effort)</td><td>Same score for less money?</td><td class="num">~$5</td></tr>
+    <tr><td>5</td><td>Calibrated LLM judge for cart quality</td><td>Validity ≠ a cart people want</td><td class="num">~$3 + labels</td></tr>
+  </table>
+  <p class="small muted" style="margin-top:16px">For you: does "party for 20" need main dishes? Does a clarifying question count as success, or do you want a best-effort cart plus stated assumptions?</p>
+  <div class="foot"><span>Next steps</span><span>10</span></div>
+  <div class="notes">End on the questions for them: it turns Q&amp;A into a conversation. If short on time, skip slide 8.</div>
+</section>
+
+</div>
+
+<script>
+  const slides = [...document.querySelectorAll('.slide')];
+  const notes = slides.map(s => s.querySelector('.notes'));
+  let i = Math.max(0, Math.min(slides.length - 1, (parseInt(location.hash.slice(1)) || 1) - 1));
+  function fit() {
+    const s = Math.min(window.innerWidth / 1320, window.innerHeight / 760);
+    slides.forEach(el => el.style.transform = `scale(${Math.min(s, 1.4)})`);
+  }
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, k) => s.classList.toggle('active', k === i));
+    notes.forEach((nt, k) => nt && nt.classList.toggle('current', k === i));
+    history.replaceState(null, '', '#' + (i + 1));
+  }
+  document.addEventListener('keydown', e => {
+    if (['ArrowRight', 'PageDown', ' '].includes(e.key)) show(i + 1);
+    else if (['ArrowLeft', 'PageUp'].includes(e.key)) show(i - 1);
+    else if (e.key === 'Home') show(0);
+    else if (e.key === 'End') show(slides.length - 1);
+    else if (e.key.toLowerCase() === 'n') document.body.classList.toggle('show-notes');
+    else if (e.key.toLowerCase() === 'p') window.print();
+  });
+  document.getElementById('deck').addEventListener('click', e => show(e.clientX > window.innerWidth / 2 ? i + 1 : i - 1));
+  window.addEventListener("resize", fit);
+  window.addEventListener("hashchange", () => show((parseInt(location.hash.slice(1)) || 1) - 1));
+  fit(); show(i);
+</script>
+</body>
+</html>
