@@ -18,6 +18,7 @@ from __future__ import annotations
 import argparse
 import importlib
 import json
+import os
 import statistics
 import sys
 import time
@@ -77,6 +78,7 @@ def run_one(agent, case: dict, trial: int, timeout: float) -> dict:
         "llm_calls": usage.get("llm_calls", 0), "cost_usd": usage.get("cost_usd", 0.0),
         "usage": usage, "note": result.get("note"),
         "latency_s": round(latency, 3), "error": error,
+        "config": {k: os.environ.get(k) for k in ("CART_MODEL", "CART_EFFORT", "CART_MAX_TURNS", "CART_TIME_BUDGET_S")},
     }
 
 
@@ -133,7 +135,7 @@ def main() -> None:
         rows = list(ex.map(lambda j: run_one(agent, j[0], j[1], a.timeout), jobs))
 
     s = summarize(rows, a.trials)
-    label = a.label or a.agent
+    label = (a.label or a.agent) + f" [model={os.environ.get('CART_MODEL', 'default')}, effort={os.environ.get('CART_EFFORT', 'default')}, workers={a.workers}]"
     RESULTS.mkdir(exist_ok=True)
     stamp = time.strftime("%H%M%S")
     slug = "".join(ch if ch.isalnum() else "_" for ch in label)[:40]
