@@ -56,6 +56,26 @@
   .arr { align-self: center; color: var(--muted); font-size: 20px; }
   .od .card { padding: 12px 16px; } .od h3 { font-size: 17px; margin-bottom: 4px; } .od p { font-size: 14.5px; margin: 0 0 6px; line-height: 1.35; }
   table.tt { font-size: 15px; } table.tt th { font-size: 12px; padding: 6px 10px; } table.tt td { padding: 5px 10px; }
+  svg.arch { width: 100%; height: auto; display: block; }
+  svg.arch .n rect { fill: #fff; stroke: #1d1d1f; stroke-width: 2; }
+  svg.arch .n.soft rect { fill: #fafafa; stroke: #d9d9de; }
+  svg.arch .n.acc rect { stroke: #d6371f; }
+  svg.arch .n.gate rect { fill: #f3faf6; stroke: #1e7d4f; }
+  svg.arch .t { font-size: 18px; font-weight: 700; text-anchor: middle; fill: #1d1d1f; }
+  svg.arch .s { font-size: 14px; text-anchor: middle; fill: #5f6368; }
+  svg.arch .lane { font-size: 12px; font-weight: 600; letter-spacing: .08em; fill: #5f6368; }
+  svg.arch .e { stroke: #8a8f98; stroke-width: 2; fill: none; }
+  svg.arch .e.dash { stroke-dasharray: 6 5; }
+  svg.arch .band { fill: #fafafa; stroke: #d9d9de; stroke-width: 1.5; stroke-dasharray: 6 5; }
+  svg.arch .loop { font-size: 17px; font-weight: 600; text-anchor: middle; fill: #1d1d1f; word-spacing: 2px; }
+  svg.arch .badge circle { fill: #d6371f; }
+  svg.arch .badge text { fill: #fff; font-size: 14px; font-weight: 700; text-anchor: middle; }
+  .tradeoffs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 14px; }
+  .tradeoffs > div { display: flex; gap: 10px; align-items: flex-start; }
+  .tradeoffs .bn { flex: none; width: 26px; height: 26px; border-radius: 50%; background: #d6371f; color: #fff;
+    font-size: 14px; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+  .tradeoffs span b { display: block; font-size: 16px; }
+  .tradeoffs em { font-style: normal; color: #5f6368; font-size: 14.5px; }
   .notes { display: none; position: fixed; left: 0; right: 0; bottom: 0; max-height: 38vh; overflow: auto;
     background: #111; color: #eee; padding: 16px 24px; font-size: 16px; line-height: 1.5; z-index: 10; }
   body.show-notes .notes.current { display: block; }
@@ -257,39 +277,60 @@
 <!-- 9 -->
 <section class="slide">
   <div class="kicker">System design · production</div>
-  <h2 style="margin-bottom:12px">Cheap where it can be, deterministic where it must be</h2>
-  <div class="sd">
-    <div class="lane-label">Online path</div>
-    <div class="sd-row">
-      <div class="node soft"><b>App</b><span>streams progress<br>shows cart early</span></div>
-      <div class="arr">→</div>
-      <div class="node"><b>Gateway</b><span>auth · session<br>rate limits · SSE</span></div>
-      <div class="arr">→</div>
-      <div class="node acc"><b>Agent runtime</b><span>policy prompt (cached)<br>turn + time budget<br>end only via submit / ask</span></div>
-      <div class="arr">⇄</div>
-      <div class="node"><b>Model router</b><span>small model: search, narrow<br>large model: final cart, questions</span></div>
-    </div>
-    <div class="sd-row" style="margin-top:8px">
-      <div class="node"><b>Tool layer <i class="tag">· MCP, scoped + audited</i></b><span>catalog search (ranked top-k) · live stock + price · ETA · cart service (versioned; edits skip the LLM)</span></div>
-      <div class="arr">→</div>
-      <div class="node gate"><b>Guardrail gate</b><span>validator: budget, diet, stock, ETA, grounding<br>claim check on question text</span></div>
-      <div class="arr">→</div>
-      <div class="node soft"><b>Customer confirms</b><span>then checkout<br>(nothing auto-buys)</span></div>
-    </div>
-    <div class="lane-label" style="margin-top:8px">Offline loop</div>
-    <div class="sd-row">
-      <div class="node soft wide"><b>Traces</b> → <b>eval set</b> (40 cases + every prod failure) → <b>shadow</b> → <b>A/B</b> → <b>online metrics</b>: validator pass rate · cart→checkout · edit rate · clarify rate · $/session · p95</div>
-    </div>
+  <h2 style="margin-bottom:10px">Cheap where it can be, deterministic where it must be</h2>
+  <svg class="arch" viewBox="0 0 1136 372" role="img" aria-label="Production architecture">
+    <defs>
+      <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#8a8f98"/>
+      </marker>
+    </defs>
+
+    <!-- online path -->
+    <text x="0" y="14" class="lane">ONLINE PATH</text>
+    <g class="n soft"><rect x="0" y="28" width="176" height="72" rx="10"/><text x="88" y="59" class="t">App</text><text x="88" y="81" class="s">streams progress</text></g>
+    <g class="n"><rect x="240" y="28" width="176" height="72" rx="10"/><text x="328" y="59" class="t">Gateway</text><text x="328" y="81" class="s">auth · sessions</text></g>
+    <g class="n acc"><rect x="480" y="28" width="176" height="72" rx="10"/><text x="568" y="59" class="t">Agent runtime</text><text x="568" y="81" class="s">one agent · budgets</text></g>
+    <g class="n gate"><rect x="720" y="28" width="176" height="72" rx="10"/><text x="808" y="59" class="t">Guardrail gate</text><text x="808" y="81" class="s">validator + fact check</text></g>
+    <g class="n soft"><rect x="960" y="28" width="176" height="72" rx="10"/><text x="1048" y="59" class="t">Customer confirms</text><text x="1048" y="81" class="s">then checkout</text></g>
+    <line x1="180" y1="64" x2="234" y2="64" class="e" marker-end="url(#ah)"/>
+    <line x1="420" y1="64" x2="474" y2="64" class="e" marker-end="url(#ah)"/>
+    <line x1="660" y1="64" x2="714" y2="64" class="e" marker-end="url(#ah)"/>
+    <line x1="900" y1="64" x2="954" y2="64" class="e" marker-end="url(#ah)"/>
+
+    <!-- agent's dependencies -->
+    <g class="n"><rect x="316" y="166" width="224" height="72" rx="10"/><text x="428" y="197" class="t">Model router</text><text x="428" y="219" class="s">small searches · large decides</text></g>
+    <g class="n"><rect x="596" y="166" width="224" height="72" rx="10"/><text x="708" y="197" class="t">Tools (MCP)</text><text x="708" y="219" class="s">search · stock · ETA · cart</text></g>
+    <path d="M540,104 L460,160" class="e" marker-start="url(#ah)" marker-end="url(#ah)"/>
+    <path d="M596,104 L676,160" class="e" marker-start="url(#ah)" marker-end="url(#ah)"/>
+
+    <!-- offline loop -->
+    <text x="0" y="284" class="lane">OFFLINE LOOP</text>
+    <rect x="0" y="296" width="1136" height="58" rx="10" class="band"/>
+    <text x="568" y="331" class="loop">traces  →  eval set  →  shadow  →  A/B  →  online metrics</text>
+    <path d="M1048,104 L1048,290" class="e dash" marker-end="url(#ah)"/>
+    <path d="M200,292 L200,202 L310,202" class="e dash" marker-end="url(#ah)"/>
+    <text x="1058" y="200" class="s" style="text-anchor:start">outcomes</text>
+    <text x="190" y="250" class="s" style="text-anchor:end">better prompts, models</text>
+
+    <!-- tradeoff badges -->
+    <g class="badge"><circle cx="890" cy="30" r="14"/><text x="890" y="35">1</text></g>
+    <g class="badge"><circle cx="534" cy="168" r="14"/><text x="534" y="173">2</text></g>
+    <g class="badge"><circle cx="814" cy="168" r="14"/><text x="814" y="173">3</text></g>
+    <g class="badge"><circle cx="650" cy="30" r="14"/><text x="650" y="35">4</text></g>
+  </svg>
+  <div class="tradeoffs">
+    <div><b class="bn">1</b><span><b>Code gates every cart</b><em>costs rule upkeep</em></span></div>
+    <div><b class="bn">2</b><span><b>Route by difficulty</b><em>cheaper, small quality risk</em></span></div>
+    <div><b class="bn">3</b><span><b>Re-check stock at submit</b><em>one extra call</em></span></div>
+    <div><b class="bn">4</b><span><b>Ask on impossible requests</b><em>trust over conversion</em></span></div>
   </div>
-  <table class="tt">
-    <tr><th style="width:23%">Decision</th><th style="width:27%">Chose</th><th style="width:27%">Gave up</th><th>Revisit when</th></tr>
-    <tr><td>Gate every cart with code</td><td>Deterministic validator before display</td><td>Rules to maintain as policy changes</td><td>Never drop it; add rules as policy grows</td></tr>
-    <tr><td>Model routing</td><td>Small model searches, large one decides</td><td>Extra hop; quality risk on hard cases</td><td>Eval sweep shows equal score at lower $</td></tr>
-    <tr><td>Freshness</td><td>Re-check stock + price at submit</td><td>One more service call per order</td><td>Inventory feed is real-time</td></tr>
-    <tr><td>Impossible requests</td><td>Ask with the reason</td><td>Some conversion</td><td>A/B shows "closest cart + explanation" wins</td></tr>
-  </table>
   <div class="foot"><span>System design</span><span>9</span></div>
-  <div class="notes">Walk the top row left to right in 30 seconds, then spend the time on the table. Points to land: (1) the LLM proposes, code disposes: nothing reaches the customer without passing the same validator I evaluate with, so offline and online use one definition of "valid". (2) Cost lever is routing: search is the token hog, so give it to a small model and keep the large model for the final decision. That's the same scout-then-verify shape DoorDash published for its code reviewer. (3) Cart edits skip the LLM: deterministic actions on a versioned cart artifact. If asked about scale: the system prompt and tool list are a stable prefix, so caching is ~70% of input tokens today. Latency is ~9 s median, so stream progress and show the cart early.</div>
+  <div class="notes">Walk the top row left to right in 20 seconds, then spend the time on the four numbered tradeoffs.
+(1) The LLM proposes, code decides: nothing reaches the customer without passing the same validator I evaluate with, so offline and online share one definition of "valid". Cost: rules to maintain as policy changes.
+(2) Search is the token hog, so give it to a small model and keep the large model for the final cart and questions. Same scout-then-verify shape DoorDash published for its code reviewer. Revisit when the eval sweep shows equal score at lower cost.
+(3) Stock and price can change between search and submit, so re-check at submit. One extra service call per order. Revisit if the inventory feed is real-time.
+(4) On impossible requests, ask with the reason instead of quietly substituting. Costs some conversion; an A/B on checkout vs. edit/cancel rate settles it.
+Cart edits skip the LLM: deterministic actions on a versioned cart. Caching covers ~70% of input tokens today. ~9 s median, so stream progress and show the cart early.</div>
 </section>
 
 <!-- 10 -->
