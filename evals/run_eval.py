@@ -149,6 +149,11 @@ def main() -> None:
     failing = sorted({r["id"] for r in rows if not r["passed"]})
     print("failing cases: " + (" ".join(failing) or "none"))
 
+    infra = sum(1 for r in rows if r["error"] and any(k in r["error"] for k in ("Connection", "timeout", "Timeout", "Overloaded", "RateLimit", "InternalServer")))
+    invalid = infra > 0.1 * len(rows)
+    if invalid:  # infra failures are not agent failures: don't let them pose as a score
+        print(f"\n!! INVALID RUN: {infra}/{len(rows)} infrastructure errors (network/timeout/overload). Re-run; don't report this score.")
+        label = f"INVALID ({infra} infra errors): {label}"
     if not a.no_record:
         table = RESULTS / "RESULTS.md"
         if not table.exists():
