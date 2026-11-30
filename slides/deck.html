@@ -42,6 +42,19 @@
   .box.soft { border-color: var(--line); background: #fafafa; }
   .box.acc { border-color: var(--accent); }
   .arrow { align-self: center; font-size: 26px; color: var(--muted); }
+  .sd { margin-bottom: 10px; }
+  .lane-label { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 600; margin-bottom: 6px; }
+  .sd-row { display: flex; align-items: stretch; gap: 10px; }
+  .node { flex: 1; border: 2px solid var(--ink); border-radius: 8px; padding: 6px 12px; background: #fff; font-size: 15px; line-height: 1.3; }
+  .node b { display: block; font-size: 16px; margin-bottom: 2px; }
+  .node span { color: var(--muted); font-size: 13.5px; }
+  .node.soft { border-color: var(--line); background: #fafafa; }
+  .node.acc { border-color: var(--accent); }
+  .node.gate { border-color: var(--good); background: #f3faf6; }
+  .node.wide { font-size: 14.5px; } .node.wide b { display: inline; }
+  .tag { font-style: normal; font-size: 12px; color: var(--muted); font-weight: 400; }
+  .arr { align-self: center; color: var(--muted); font-size: 20px; }
+  table.tt { font-size: 15px; } table.tt th { font-size: 12px; padding: 6px 10px; } table.tt td { padding: 5px 10px; }
   .notes { display: none; position: fixed; left: 0; right: 0; bottom: 0; max-height: 38vh; overflow: auto;
     background: #111; color: #eee; padding: 16px 24px; font-size: 16px; line-height: 1.5; z-index: 10; }
   body.show-notes .notes.current { display: block; }
@@ -242,15 +255,40 @@
 
 <!-- 9 -->
 <section class="slide">
-  <div class="kicker">Path to production</div>
-  <h2>What changes when this serves real customers</h2>
-  <div class="cols3">
-    <div class="card"><h3>Ship safely</h3><ul class="small"><li>Shadow mode on real requests</li><li>Small A/B, then ramp</li><li>Customer confirms before checkout (already the end state)</li></ul></div>
-    <div class="card"><h3>Measure online</h3><ul class="small"><li>Same validator on live carts</li><li>Cart → checkout conversion, edit rate, clarification rate</li><li>Grounding of every claim in a question</li></ul></div>
-    <div class="card"><h3>Scale &amp; cost</h3><ul class="small"><li>Search is the token hog: return fewer, ranked items</li><li>Cheaper model for search, strong model to verify</li><li>Live stock and price re-checked at submit</li></ul></div>
+  <div class="kicker">System design · production</div>
+  <h2 style="margin-bottom:12px">Cheap where it can be, deterministic where it must be</h2>
+  <div class="sd">
+    <div class="lane-label">Online path</div>
+    <div class="sd-row">
+      <div class="node soft"><b>App</b><span>streams progress<br>shows cart early</span></div>
+      <div class="arr">→</div>
+      <div class="node"><b>Gateway</b><span>auth · session<br>rate limits · SSE</span></div>
+      <div class="arr">→</div>
+      <div class="node acc"><b>Agent runtime</b><span>policy prompt (cached)<br>turn + time budget<br>end only via submit / ask</span></div>
+      <div class="arr">⇄</div>
+      <div class="node"><b>Model router</b><span>small model: search, narrow<br>large model: final cart, questions</span></div>
+    </div>
+    <div class="sd-row" style="margin-top:8px">
+      <div class="node"><b>Tool layer <i class="tag">· MCP, scoped + audited</i></b><span>catalog search (ranked top-k) · live stock + price · ETA · cart service (versioned; edits skip the LLM)</span></div>
+      <div class="arr">→</div>
+      <div class="node gate"><b>Guardrail gate</b><span>validator: budget, diet, stock, ETA, grounding<br>claim check on question text</span></div>
+      <div class="arr">→</div>
+      <div class="node soft"><b>Customer confirms</b><span>then checkout<br>(nothing auto-buys)</span></div>
+    </div>
+    <div class="lane-label" style="margin-top:8px">Offline loop</div>
+    <div class="sd-row">
+      <div class="node soft wide"><b>Traces</b> → <b>eval set</b> (40 cases + every prod failure) → <b>shadow</b> → <b>A/B</b> → <b>online metrics</b>: validator pass rate · cart→checkout · edit rate · clarify rate · $/session · p95</div>
+    </div>
   </div>
-  <div class="foot"><span>Production</span><span>9</span></div>
-  <div class="notes">If asked about latency: ~9 s median now. In a product you'd stream progress and show a partial cart early. If asked about 100× scale: $/task × volume, rate limits, and caching across users (the system prompt and tools are a stable prefix).</div>
+  <table class="tt">
+    <tr><th style="width:23%">Decision</th><th style="width:27%">Chose</th><th style="width:27%">Gave up</th><th>Revisit when</th></tr>
+    <tr><td>Gate every cart with code</td><td>Deterministic validator before display</td><td>Rules to maintain as policy changes</td><td>Never drop it; add rules as policy grows</td></tr>
+    <tr><td>Model routing</td><td>Small model searches, large one decides</td><td>Extra hop; quality risk on hard cases</td><td>Eval sweep shows equal score at lower $</td></tr>
+    <tr><td>Freshness</td><td>Re-check stock + price at submit</td><td>One more service call per order</td><td>Inventory feed is real-time</td></tr>
+    <tr><td>Impossible requests</td><td>Ask with the reason</td><td>Some conversion</td><td>A/B shows "closest cart + explanation" wins</td></tr>
+  </table>
+  <div class="foot"><span>System design</span><span>9</span></div>
+  <div class="notes">Walk the top row left to right in 30 seconds, then spend the time on the table. Points to land: (1) the LLM proposes, code disposes: nothing reaches the customer without passing the same validator I evaluate with, so offline and online use one definition of "valid". (2) Cost lever is routing: search is the token hog, so give it to a small model and keep the large model for the final decision. That's the same scout-then-verify shape DoorDash published for its code reviewer. (3) Cart edits skip the LLM: deterministic actions on a versioned cart artifact. If asked about scale: the system prompt and tool list are a stable prefix, so caching is ~70% of input tokens today. Latency is ~9 s median, so stream progress and show the cart early.</div>
 </section>
 
 <!-- 10 -->
