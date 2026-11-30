@@ -79,7 +79,8 @@
   .notes { display: none; position: fixed; left: 0; right: 0; bottom: 0; max-height: 38vh; overflow: auto;
     background: #111; color: #eee; padding: 16px 24px; font-size: 16px; line-height: 1.5; z-index: 10; }
   body.show-notes .notes.current { display: block; }
-  .hint { position: fixed; top: 10px; right: 14px; font-size: 12px; color: var(--muted); }
+  .hint { position: fixed; bottom: 8px; right: 14px; font-size: 12px; color: var(--muted); }
+  @media (max-height: 820px), (max-width: 1340px) { .hint { display: none; } }
   @media print {
     @page { size: 1280px 720px; margin: 0; }
     html, body { background: #fff; } .hint, .notes { display: none !important; }
@@ -304,13 +305,13 @@
     <path d="M596,104 L676,160" class="e" marker-start="url(#ah)" marker-end="url(#ah)"/>
 
     <!-- offline loop -->
-    <text x="0" y="284" class="lane">OFFLINE LOOP</text>
-    <rect x="0" y="296" width="1136" height="58" rx="10" class="band"/>
+        <rect x="0" y="296" width="1136" height="58" rx="10" class="band"/>
+    <text x="20" y="330" class="lane">OFFLINE LOOP</text>
     <text x="568" y="331" class="loop">traces  →  eval set  →  shadow  →  A/B  →  online metrics</text>
     <path d="M1048,104 L1048,290" class="e dash" marker-end="url(#ah)"/>
-    <path d="M200,292 L200,202 L310,202" class="e dash" marker-end="url(#ah)"/>
-    <text x="1058" y="200" class="s" style="text-anchor:start">outcomes</text>
-    <text x="190" y="250" class="s" style="text-anchor:end">better prompts, models</text>
+    <path d="M90,292 L90,202 L308,202" class="e dash" marker-end="url(#ah)"/>
+    <text x="1036" y="200" class="s" style="text-anchor:end">outcomes</text>
+    <text x="199" y="188" class="s" style="text-anchor:middle">better prompts, models</text>
 
     <!-- tradeoff badges -->
     <g class="badge"><circle cx="890" cy="30" r="14"/><text x="890" y="35">1</text></g>
