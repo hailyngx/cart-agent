@@ -31,7 +31,7 @@
   table { border-collapse: collapse; width: 100%; font-size: 19px; }
   th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
   th { font-size: 14px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 600; }
-  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
   tr.hl td { background: #fbf3f1; font-weight: 600; }
   .big { font-size: 96px; font-weight: 800; letter-spacing: -.03em; line-height: 1; }
   .chip { display: inline-block; background: var(--chip); border-radius: 999px; padding: 2px 12px; font-size: 15px; margin: 0 6px 6px 0; }
@@ -114,6 +114,22 @@
   .tradeoffs { gap: 24px; margin-top: 22px; }
   .tradeoffs span b { font-size: 17px; margin-bottom: 2px; } .tradeoffs em { font-size: 14px; }
   .tradeoffs .bn { width: 24px; height: 24px; font-size: 12px; }
+  /* ---- presentation sizes (1280px canvas: pt = px × 0.75): titles 60/40 · body 24 · secondary 20 · min 16 ---- */
+  h1 { font-size: 60px; } h2 { font-size: 40px; }
+  h3 { font-size: 24px; }
+  p, li { font-size: 24px; } li { margin-bottom: 14px; }
+  .small, p.small, ul.small li, .small li { font-size: 20px; }
+  .tiny { font-size: 16px; }
+  .card p, .card li { font-size: 20px; }
+  table, table.small { font-size: 20px; }
+  th { font-size: 16px; }
+  .kicker, .lane-label { font-size: 16px; }
+  .foot { font-size: 16px; }
+  .big { font-size: 140px; }
+  .tradeoffs span b { font-size: 20px; } .tradeoffs em { font-size: 16px; }
+  .tradeoffs .bn { width: 30px; height: 30px; font-size: 16px; }
+  svg.arch .t { font-size: 20px; } svg.arch .s { font-size: 16px; } svg.arch .lane { font-size: 16px; }
+  svg.arch .loop { font-size: 20px; } svg.arch .badge text { font-size: 16px; }
   /* vertical rhythm: the body block sits centred between the title and the footer */
   .slide > h1 + *, .slide > h2 + * { margin-top: auto !important; }
   .slide > :nth-last-child(3) { margin-bottom: auto; }
@@ -240,10 +256,10 @@
   <div class="kicker">Results</div>
   <h2>One prompt line took the agent from 85.0% to 97.5%</h2>
   <table>
-    <tr><th>Run</th><th class="num">Valid</th><th class="num">Typical</th><th class="num">Tight</th><th class="num">Impossible</th><th class="num">Ambiguous</th><th class="num">$/task</th><th class="num">Calls</th><th class="num">p95</th></tr>
+    <tr><th>Run</th><th class="num">Valid</th><th class="num">Typical</th><th class="num">Tight</th><th class="num">Imposs.</th><th class="num">Ambig.</th><th class="num">$/task</th><th class="num">Calls</th><th class="num">p95 (s)</th></tr>
     <tr><td>Keyword-rule floor</td><td class="num">45.0%</td><td class="num">43</td><td class="num">50</td><td class="num">12</td><td class="num">75</td><td class="num">$0</td><td class="num">0</td><td class="num">–</td></tr>
-    <tr><td>Baseline: Opus 5.5, medium</td><td class="num">85.0%</td><td class="num">100</td><td class="num">70</td><td class="num">62</td><td class="num">100</td><td class="num">$0.057</td><td class="num">4.1</td><td class="num">16.1 s</td></tr>
-    <tr class="hl"><td>Iter 1: "a meal = ready-to-eat mains"</td><td class="num">97.5%</td><td class="num">100</td><td class="num">90</td><td class="num">100</td><td class="num">100</td><td class="num">$0.049</td><td class="num">3.7</td><td class="num">11.6 s</td></tr>
+    <tr><td>Baseline (Opus 5.5)</td><td class="num">85.0%</td><td class="num">100</td><td class="num">70</td><td class="num">62</td><td class="num">100</td><td class="num">$0.057</td><td class="num">4.1</td><td class="num">16.1</td></tr>
+    <tr class="hl"><td>Iter 1: + meal definition</td><td class="num">97.5%</td><td class="num">100</td><td class="num">90</td><td class="num">100</td><td class="num">100</td><td class="num">$0.049</td><td class="num">3.7</td><td class="num">11.6</td></tr>
   </table>
   <div class="cols" style="margin-top:22px">
     <div class="card"><h3 class="good">What I'd stand behind</h3><p>5 cases fixed, 0 broken, all of them the failure mode I predicted. No extra questions on cart cases, so this isn't "ask more to score more."</p></div>
@@ -275,13 +291,13 @@
   <h2>Chose X over Y because…, and when I'd revisit</h2>
   <table class="small">
     <tr><th style="width:24%">Chose</th><th style="width:22%">Over</th><th style="width:30%">Because</th><th>Revisit if</th></tr>
-    <tr><td>Single agent</td><td>Router + specialists</td><td>No error showed context overload; fewer calls</td><td>Domains grow (grocery vs. restaurant tools diverge)</td></tr>
-    <tr><td>Deterministic validator</td><td>LLM judge</td><td>Free, exact, no judge variance</td><td>Grading taste or quality: add a calibrated judge on top</td></tr>
-    <tr><td>Explicit end tools + one nudge</td><td>Infer the outcome from text</td><td>Inference could have let 16/40 pass vacuously (review caught it)</td><td>Never</td></tr>
-    <tr><td>Opus 5.5, medium effort, prompt caching</td><td>Cheaper model first</td><td>Correctness first; ~$0.05/task; ~70% cache reads</td><td>Next: Sonnet/Haiku and low-effort sweep at equal score</td></tr>
-    <tr><td>Ask on impossible requests</td><td>Best-effort substitute</td><td>Silent substitution breaks trust</td><td>The product prefers "closest cart + explanation"</td></tr>
+    <tr><td>Single agent</td><td>Router + specialists</td><td>No context overload seen; fewer calls</td><td>Grocery and restaurant tools diverge</td></tr>
+    <tr><td>Deterministic validator</td><td>LLM judge</td><td>Free, exact, no judge variance</td><td>Grading taste: add a calibrated judge</td></tr>
+    <tr><td>Explicit end tools + one nudge</td><td>Infer the outcome from text</td><td>Inference could pass 16/40 vacuously</td><td>Never</td></tr>
+    <tr><td>Opus 5.5, medium effort, prompt caching</td><td>Cheaper model first</td><td>Correctness first; ~$0.05/task</td><td>A cheaper sweep matches the score</td></tr>
+    <tr><td>Ask on impossible requests</td><td>Best-effort substitute</td><td>Silent substitution breaks trust</td><td>A/B favours "closest cart + why"</td></tr>
   </table>
-  <p class="small" style="margin-top:14px"><span class="warn">Gap I found:</span> questions can contain wrong facts. One told the customer the cheapest dinner for 6 was ~$18; it's $11.99. The validator doesn't grade question text.</p>
+  <p class="small" style="margin-top:14px"><span class="warn">Gap I found:</span> a passing question quoted a wrong price ($18 vs $11.99); question text isn't graded.</p>
   <div class="foot"><span>Tradeoffs</span><span>7</span></div>
   <div class="notes">Pick 2–3 of these to talk through; don't read the table. The wrong-fact example is a good honest moment: it passed my metric and is still wrong. The fix is a grounding check on every number and store claim in the question, verified against the tool results from that turn.</div>
 </section>
@@ -331,14 +347,14 @@
     <g class="n"><rect x="240" y="28" width="176" height="72" rx="10"/><text x="328" y="59" class="t">Gateway</text><text x="328" y="81" class="s">auth · sessions</text></g>
     <g class="n acc"><rect x="480" y="28" width="176" height="72" rx="10"/><text x="568" y="59" class="t">Agent runtime</text><text x="568" y="81" class="s">one agent · budgets</text></g>
     <g class="n gate"><rect x="720" y="28" width="176" height="72" rx="10"/><text x="808" y="59" class="t">Guardrail gate</text><text x="808" y="81" class="s">validator + fact check</text></g>
-    <g class="n soft"><rect x="960" y="28" width="176" height="72" rx="10"/><text x="1048" y="59" class="t">Customer confirms</text><text x="1048" y="81" class="s">then checkout</text></g>
+    <g class="n soft"><rect x="960" y="28" width="176" height="72" rx="10"/><text x="1048" y="59" class="t">Confirm</text><text x="1048" y="81" class="s">customer approves</text></g>
     <line x1="180" y1="64" x2="234" y2="64" class="e" marker-end="url(#ah)"/>
     <line x1="420" y1="64" x2="474" y2="64" class="e" marker-end="url(#ah)"/>
     <line x1="660" y1="64" x2="714" y2="64" class="e" marker-end="url(#ah)"/>
     <line x1="900" y1="64" x2="954" y2="64" class="e" marker-end="url(#ah)"/>
 
     <!-- agent's dependencies -->
-    <g class="n"><rect x="316" y="166" width="224" height="72" rx="10"/><text x="428" y="197" class="t">Model router</text><text x="428" y="219" class="s">small searches · large decides</text></g>
+    <g class="n"><rect x="316" y="166" width="224" height="72" rx="10"/><text x="428" y="197" class="t">Model router</text><text x="428" y="219" class="s">small finds, large decides</text></g>
     <g class="n"><rect x="596" y="166" width="224" height="72" rx="10"/><text x="708" y="197" class="t">Tools (MCP)</text><text x="708" y="219" class="s">search · stock · ETA · cart</text></g>
     <path d="M540,104 L460,160" class="e" marker-start="url(#ah)" marker-end="url(#ah)"/>
     <path d="M596,104 L676,160" class="e" marker-start="url(#ah)" marker-end="url(#ah)"/>
@@ -361,8 +377,8 @@
   <div class="tradeoffs">
     <div><b class="bn">1</b><span><b>Code gates every cart</b><em>costs rule upkeep</em></span></div>
     <div><b class="bn">2</b><span><b>Route by difficulty</b><em>cheaper, small quality risk</em></span></div>
-    <div><b class="bn">3</b><span><b>Re-check stock at submit</b><em>one extra call</em></span></div>
-    <div><b class="bn">4</b><span><b>Ask on impossible requests</b><em>trust over conversion</em></span></div>
+    <div><b class="bn">3</b><span><b>Re-check at submit</b><em>one extra call</em></span></div>
+    <div><b class="bn">4</b><span><b>Ask when impossible</b><em>trust over conversion</em></span></div>
   </div>
   <div class="foot"><span>System design</span><span>9</span></div>
   <div class="notes">Walk the top row left to right in 20 seconds, then spend the time on the four numbered tradeoffs.
