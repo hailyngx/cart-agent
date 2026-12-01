@@ -38,3 +38,14 @@ Keep harness code 3.9-compatible (`from __future__ import annotations`, no `matc
   **Its worktree branches from the last commit on the default branch, so commit before delegating** or it won't see your latest changes.
   Run at most 2 at once, on changes that touch different files.
 - `skeptic` (Opus; reads and re-measures, changes no files): give it a claim ("v2 beats v1 because X"). It tries to disprove it from the results files and code.
+
+## Paid runs
+- Key per command, never printed: `ANTHROPIC_API_KEY="$(security find-generic-password -s anthropic-api-key -w)" <cmd>`.
+- Smoke-test first (`.venv/bin/python smoke_test.py`), state the cost (~$0.06/case on Opus 5.5 medium), keep the machine awake.
+- A run with more than 10% infra errors is marked INVALID by the runner. Never report it.
+
+## Gotchas we already paid for
+- Mac idle sleep mid-run produced 36 connection errors, and the timeouts never fired. Keep the machine awake.
+- `pytest.ini` limits collection to `tests/`; `smoke_test.py` runs only under `__main__` (it used to spend money under plain pytest).
+- A passing clarifying question can still state a wrong fact (x01's "$18"). The validator doesn't grade question text.
+- The implementer's worktree only sees committed work. Commit before delegating.
