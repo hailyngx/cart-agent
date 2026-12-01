@@ -81,6 +81,42 @@
   body.show-notes .notes.current { display: block; }
   .hint { position: fixed; bottom: 8px; right: 14px; font-size: 12px; color: var(--muted); }
   @media (max-height: 820px), (max-width: 1340px) { .hint { display: none; } }
+
+  /* ---- polish layer: one type scale. titles 48/32 · body 20 · secondary 17 · caption 14 · micro 12 ---- */
+  :root { --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  html, body { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased; font-feature-settings: "tnum" 1; }
+  .slide { padding: 52px 64px 56px; border-radius: 4px; }
+  .kicker { font: 600 12px/1 var(--mono); letter-spacing: .1em; margin-bottom: 14px; }
+  h1 { font-size: 48px; font-weight: 650; letter-spacing: -.02em; line-height: 1.1; }
+  h2 { font-size: 32px; font-weight: 650; letter-spacing: -.015em; line-height: 1.2; margin: 0 0 6px; }
+  h3 { font-size: 20px; font-weight: 650; line-height: 1.3; margin: 0 0 10px; }
+  p, li { font-size: 20px; line-height: 1.45; }
+  ul { padding-left: 22px; } li { margin: 0 0 12px; } li:last-child { margin-bottom: 0; } li::marker { color: var(--accent); }
+  .small, p.small, ul.small li, .small li { font-size: 17px; }
+  .tiny { font-size: 14px; }
+  .muted.small { line-height: 1.45; }
+  .cols { gap: 56px; } .cols3 { gap: 20px; }
+  .card { padding: 22px 24px; border-radius: 10px; border-color: #e6e6ea; }
+  .card h3 { margin-bottom: 8px; }
+  .card p, .card li { font-size: 17px; line-height: 1.5; }
+  .card p + p { margin-top: 12px; }
+  .cols:has(> .card), .cols3:has(> .card) { align-items: stretch; }
+  table { font-size: 17px; }
+  table.small { font-size: 17px; }
+  th { font: 600 12px/1.2 var(--mono); letter-spacing: .08em; padding: 10px 14px; border-bottom: 1.5px solid var(--ink); }
+  td { padding: 13px 14px; line-height: 1.4; }
+  td:first-child, th:first-child { padding-left: 0; } td:last-child, th:last-child { padding-right: 0; }
+  tr.hl td { background: #fbf1ee; } tr.hl td:first-child { padding-left: 10px; }
+  .foot { left: 64px; right: 64px; bottom: 22px; font: 12px var(--mono); letter-spacing: .02em; }
+  .big { font-size: 128px; font-weight: 700; letter-spacing: -.04em; }
+  .lane-label { font: 600 12px/1 var(--mono); letter-spacing: .1em; }
+  .tradeoffs { gap: 24px; margin-top: 22px; }
+  .tradeoffs span b { font-size: 17px; margin-bottom: 2px; } .tradeoffs em { font-size: 14px; }
+  .tradeoffs .bn { width: 24px; height: 24px; font-size: 12px; }
+  /* vertical rhythm: the body block sits centred between the title and the footer */
+  .slide > h1 + *, .slide > h2 + * { margin-top: auto !important; }
+  .slide > :nth-last-child(3) { margin-bottom: auto; }
   @media print {
     @page { size: 1280px 720px; margin: 0; }
     html, body { background: #fff; } .hint, .notes { display: none !important; }
@@ -147,16 +183,19 @@
 <!-- 3 -->
 <section class="slide">
   <div class="kicker">What I built</div>
-  <h2>One agent, a tool loop, and a harness I trust more than the agent</h2>
-  <div class="flow">
-    <div class="box soft"><b>Request</b><br><span class="small">text + address + current time</span></div>
-    <div class="arrow">→</div>
-    <div class="box acc"><b>Agent loop</b> · Opus 5.5, effort medium<br><span class="small">static system prompt (cached) · ≤12 turns · 90 s budget · 60 s per call</span></div>
-    <div class="arrow">⇄</div>
-    <div class="box"><b>Tools</b><br><span class="small">search · get_item · ETA · add/remove/view cart</span></div>
-    <div class="arrow">→</div>
-    <div class="box"><b>Ends only via</b><br><span class="small"><code>submit_cart</code> or <code>ask_clarifying_question</code></span></div>
-  </div>
+  <h2>A simple agent inside a harness I trust</h2>
+  <svg class="arch" viewBox="0 0 1152 236" role="img" aria-label="Agent loop">
+    <defs><marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a8f98"/></marker></defs>
+    <g class="n soft"><rect x="0" y="24" width="210" height="84" rx="10"/><text x="105" y="60" class="t">Request</text><text x="105" y="84" class="s">text · address · time</text></g>
+    <g class="n acc"><rect x="330" y="24" width="300" height="84" rx="10"/><text x="480" y="60" class="t">Agent loop</text><text x="480" y="84" class="s">Opus 5.5 · ≤ 12 turns · 90 s budget</text></g>
+    <g class="n"><rect x="330" y="150" width="300" height="72" rx="10"/><text x="480" y="182" class="t">7 tools</text><text x="480" y="204" class="s">search · ETA · cart</text></g>
+    <g class="n gate"><rect x="880" y="24" width="272" height="84" rx="10"/><text x="1016" y="60" class="t">Cart or question</text><text x="1016" y="84" class="s">only via 2 finishing tools</text></g>
+    <line x1="214" y1="66" x2="324" y2="66" class="e" marker-end="url(#ah3)"/>
+    <line x1="634" y1="66" x2="874" y2="66" class="e" marker-end="url(#ah3)"/>
+    <text x="754" y="54" class="s">submit or ask</text>
+    <line x1="480" y1="112" x2="480" y2="146" class="e" marker-start="url(#ah3)" marker-end="url(#ah3)"/>
+    <text x="500" y="134" class="s" style="text-anchor:start">calls · results</text>
+  </svg>
   <div class="cols3">
     <div class="card"><h3>Grounding</h3><p>The tool session records every item it returns. Any cart item the agent never saw fails the check.</p></div>
     <div class="card"><h3>Cost visibility</h3><p>One wrapper makes every API call and logs tokens, cache reads, $ and latency. Spend is counted even when a case errors.</p></div>
@@ -169,7 +208,7 @@
 <!-- 4 -->
 <section class="slide">
   <div class="kicker">How I evaluated</div>
-  <h2>I wrote the 40 cases first, then proved the harness before trusting a number</h2>
+  <h2>Eval first: 40 cases, and a harness proven before any number</h2>
   <div class="cols">
     <div>
       <table>
@@ -217,7 +256,7 @@
 <!-- 6 -->
 <section class="slide">
   <div class="kicker">Error analysis → the one change</div>
-  <h2>All 6 baseline failures had one root cause: ingredients and snacks counted as "dinner"</h2>
+  <h2>One root cause behind all 6 baseline failures</h2>
   <table>
     <tr><th style="width:30%">Request</th><th style="width:35%">Baseline</th><th>Iteration 1</th></tr>
     <tr><td>Vegan, nut-free dinner for 4, under $10</td><td class="bad">spaghetti + marinara + spinach</td><td class="good">veggie burgers 4-pack + bananas ($9.98)</td></tr>
@@ -250,7 +289,7 @@
 <!-- 8 -->
 <section class="slide">
   <div class="kicker">How I worked</div>
-  <h2>An implementer agent built it, and a skeptic agent tried to break it before I spent money</h2>
+  <h2>One agent built it; another tried to break it</h2>
   <div class="cols">
     <div>
       <h3>Before the first paid call, review found 3 bugs</h3>
@@ -278,7 +317,7 @@
 <!-- 9 -->
 <section class="slide">
   <div class="kicker">System design · production</div>
-  <h2 style="margin-bottom:10px">Cheap where it can be, deterministic where it must be</h2>
+  <h2>Cheap where it can be, deterministic where it must be</h2>
   <svg class="arch" viewBox="0 0 1136 372" role="img" aria-label="Production architecture">
     <defs>
       <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -346,11 +385,18 @@ Cart edits skip the LLM: deterministic actions on a versioned cart. Caching cove
     <tr><td>4</td><td>Model and effort sweep (Sonnet 5.5, Haiku 5.5, low effort)</td><td>Same score for less money?</td><td class="num">~$5</td></tr>
     <tr><td>5</td><td>Calibrated LLM judge for cart quality</td><td>Validity ≠ a cart people want</td><td class="num">~$3 + labels</td></tr>
   </table>
-  <div class="lane-label" style="margin-top:18px">Open design decisions: I'd like your call</div>
-  <div class="cols3 od">
+  <div class="foot"><span>Next steps</span><span>10</span></div>
+  <div class="notes">Rank by value per hour, and say the cost out loud: it shows you know what a claim is worth. Item 1 is the honest gap from slide 5.</div>
+</section>
+
+<!-- 11 -->
+<section class="slide">
+  <div class="kicker">Open design decisions</div>
+  <h2>Three calls I'd like your judgment on</h2>
+  <div class="cols3">
     <div class="card"><h3>What counts as a meal?</h3>
       <p><b>Strict</b> (main dishes only): fewer "pasta for dinner" surprises, but misses parties and snack-style requests. <b>Lenient</b> (any food that feeds everyone): more coverage, more silent reinterpretation.</p>
-      <p class="muted">Decides: validator rules + labels, e.g. "party for 20"</p></div>
+      <p class="muted">Decides: validator rules and labels, e.g. "party for 20"</p></div>
     <div class="card"><h3>Ask, or best-effort cart?</h3>
       <p><b>Ask</b>: protects trust, costs a turn and some conversion. <b>Closest cart + stated assumptions</b>: faster, but the customer must catch the change.</p>
       <p class="muted">Decide by A/B: checkout rate vs. edit / cancel rate</p></div>
@@ -358,7 +404,7 @@ Cart edits skip the LLM: deterministic actions on a versioned cart. Caching cove
       <p><b>Code validator</b>: exact and free, but blind to taste and to facts in questions. <b>Calibrated LLM judge</b> on top: catches quality, adds cost and variance.</p>
       <p class="muted">Decides: what ships behind the guardrail gate</p></div>
   </div>
-  <div class="foot"><span>Next steps</span><span>10</span></div>
+  <div class="foot"><span>Open decisions</span><span>11</span></div>
   <div class="notes">End on the three open decisions and hand them over: "Here's where I'd want your product judgment." Each is a real tradeoff with a way to decide it, not a gap I forgot. That turns Q&amp;A into a design conversation. If short on time, skip slide 8.</div>
 </section>
 
