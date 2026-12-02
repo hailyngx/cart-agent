@@ -31,7 +31,7 @@ Real runs need `ANTHROPIC_API_KEY` in the environment. A full eval spends money.
 - `evals/validator.py`, `evals/cases.jsonl`, `evals/oracle.py`, and `data/` are frozen. If one looks wrong, say so and stop.
 - `results/RESULTS.md` is the ablation table. Raw run logs stay local.
 - `NOTES.md` is the decision log. Append a line. Do not rewrite one.
-- `.claude/agents/` holds the implementer and the skeptic.
+- `.claude/agents/` holds the implementer, the skeptic, and the presenter. The presenter edits only `slides/deck.html`, and only after the skeptic has returned a verdict.
 - `slides/deck.html` is the readout. Arrows move. `N` shows the speaker notes.
 
 The agent is given the request text, the address, and the time. It is not given the labels.

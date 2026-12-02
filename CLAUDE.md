@@ -38,6 +38,7 @@ Keep harness code 3.9-compatible (`from __future__ import annotations`, no `matc
   **Its worktree branches from the last commit on the default branch, so commit before delegating** or it won't see your latest changes.
   Run at most 2 at once, on changes that touch different files.
 - `skeptic` (Opus; reads and re-measures, changes no files): give it a claim ("v2 beats v1 because X"). It tries to disprove it from the results files and code.
+- `presenter` (Opus; edits only `slides/deck.html`): give it the claim, the skeptic's verdict, and the results row. It does not run until the skeptic has. A number does not go on a slide first.
 
 ## Paid runs
 - Key per command, never printed: `ANTHROPIC_API_KEY="$(security find-generic-password -s anthropic-api-key -w)" <cmd>`.
