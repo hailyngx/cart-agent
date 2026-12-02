@@ -34,7 +34,7 @@ Keep harness code 3.9-compatible (`from __future__ import annotations`, no `matc
 - No secrets in code or logs. Read API keys from the environment.
 
 ## Subagents
-- `implementer` (Sonnet, own worktree): give it one scoped change plus the eval command. It returns a diff, the eval row and a branch to merge.
+- `implementer` (Opus 5.5, own worktree): give it one scoped change plus the eval command. It returns a diff, the eval row and a branch to merge.
   **Its worktree branches from the last commit on the default branch, so commit before delegating** or it won't see your latest changes.
   Run at most 2 at once, on changes that touch different files.
 - `skeptic` (Opus; reads and re-measures, changes no files): give it a claim ("v2 beats v1 because X"). It tries to disprove it from the results files and code.
