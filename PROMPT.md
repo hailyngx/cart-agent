@@ -1,7 +1,5 @@
 # Mock Work Trial — "Cart Builder Agent"
 
-*(Mock prompt modeled on the lab's Ask DoorDash work. Not a real DoorDash prompt.)*
-
 ## Context
 Customers often know their goal ("dinner for 4, one vegetarian, under $60, by 7pm") but not
 which items to buy. We want an agent that turns a natural-language request into a ready-to-review

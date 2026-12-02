@@ -383,7 +383,7 @@
   <div class="foot"><span>System design</span><span>9</span></div>
   <div class="notes">Walk the top row left to right in 20 seconds, then spend the time on the four numbered tradeoffs.
 (1) The LLM proposes, code decides: nothing reaches the customer without passing the same validator I evaluate with, so offline and online share one definition of "valid". Cost: rules to maintain as policy changes.
-(2) Search is the token hog, so give it to a small model and keep the large model for the final cart and questions. Same scout-then-verify shape DoorDash published for its code reviewer. Revisit when the eval sweep shows equal score at lower cost.
+(2) Search is the token hog, so give it to a small model and keep the large model for the final cart and questions. Revisit when the eval sweep shows equal score at lower cost.
 (3) Stock and price can change between search and submit, so re-check at submit. One extra service call per order. Revisit if the inventory feed is real-time.
 (4) On impossible requests, ask with the reason instead of quietly substituting. Costs some conversion; an A/B on checkout vs. edit/cancel rate settles it.
 Cart edits skip the LLM: deterministic actions on a versioned cart. Caching covers ~70% of input tokens today. ~9 s median, so stream progress and show the cart early.</div>
