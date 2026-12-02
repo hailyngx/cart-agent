@@ -32,6 +32,6 @@ Real runs need `ANTHROPIC_API_KEY` in the environment. A full eval spends money.
 - `results/RESULTS.md` is the ablation table. Raw run logs stay local.
 - `NOTES.md` is the decision log. Append a line. Do not rewrite one.
 - `.claude/agents/` holds the implementer, the skeptic, and the presenter. The presenter edits only `slides/deck.html`, and only after the skeptic has returned a verdict.
-- `slides/deck.html` is the readout. Arrows move. `N` shows the speaker notes.
+- `slides/template.html` is the blank readout. `slides/deck.html` is this run. Arrows move. `N` shows the speaker notes.
 
 The agent is given the request text, the address, and the time. It is not given the labels.
